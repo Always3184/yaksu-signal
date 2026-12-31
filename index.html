@@ -48,6 +48,7 @@
   --map-ghost-line:#B4AC9F;
   --map-ghostlabel:#837D72;
   --map-route:#2F6FE0;
+  --map-hi:#16A34A;
   --map-leader:#9AA0AA;
   --exit-bg:#FFD400;
   --exit-fg:#181818;
@@ -110,6 +111,7 @@
     --map-ghost-line:#4C5666;
     --map-ghostlabel:#8E97A8;
     --map-route:#6AA6FF;
+    --map-hi:#4ADE80;
     --map-leader:#6B7484;
     --exit-bg:#FFD400;
     --exit-fg:#181818;
@@ -405,6 +407,32 @@ body{
 .foot{font-size:12px;color:var(--quiet);line-height:1.55}
 .foot p{margin:0 0 2px}
 .caution{font-size:12.5px;font-weight:700;color:var(--text)}
+/* ---------- 9번 출구 출근버스 최적 경로 ---------- */
+.routeCard{display:flex;flex-direction:column;gap:9px;padding:13px 14px}
+.routeHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.routeTitle{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.routeMode{margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--fill)}
+.rmode{min-height:44px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--quiet);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,color .15s ease-out}
+.rmode[aria-selected="true"]{background:var(--key);color:var(--on-key)}
+.routeLead{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rt{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 11px;border:0;border-radius:14px;background:var(--fill);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:transform .12s ease-out}
+.rt:active{transform:scale(.99)}
+.rt.top{background:var(--go-bg);box-shadow:inset 0 0 0 1.8px var(--go-fg)}
+.rt.focus:not(.top){box-shadow:inset 0 0 0 1.5px var(--map-hi)}
+.rtMain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rtL1{display:flex;align-items:center;gap:6px;min-width:0}
+.rtBadge{flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--go-fg);color:var(--card);font-size:11px;font-weight:800;white-space:nowrap}
+.rtName{min-width:0;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtSub{font-size:12px;color:var(--quiet);line-height:1.35}
+.rtTime{flex:0 0 auto;text-align:right;font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.15}
+.rt.top .rtTime{color:var(--go-fg)}
+.rtTime.na{font-size:13px;color:var(--quiet);font-weight:700}
+.rtTip{margin:0;font-size:12.5px;font-weight:700;line-height:1.4}
+.routeFoot{margin:0;font-size:11.5px;color:var(--quiet);line-height:1.45}
+.routeHi path{fill:none;stroke:var(--map-hi);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .18s;pointer-events:none}
+.routeHi path.on{opacity:.32}
+@media (prefers-reduced-motion: reduce){.routeHi path{transition:none}.rt{transition:none}}
 </style>
 </head>
 <body>
@@ -429,6 +457,20 @@ body{
   </div>
 
   <div class="staleNotice" id="staleNotice" hidden></div>
+
+  <section class="card routeCard" id="routeCard" aria-label="9번 출구 출근버스 최적 경로">
+    <div class="routeHead">
+      <h2 class="routeTitle">🚌 9번 출구 최적 경로</h2>
+      <div class="routeMode" role="tablist" aria-label="출발 지점">
+        <button type="button" class="rmode" role="tab" data-mode="home" aria-selected="true">지금 집 출발</button>
+        <button type="button" class="rmode" role="tab" data-mode="exit3" aria-selected="false">2번 사거리 도착(3번)</button>
+      </div>
+    </div>
+    <p class="routeLead" id="routeLead">2번 사거리 신호를 불러오는 중…</p>
+    <ol class="rlist" id="routeList"></ol>
+    <p class="rtTip" id="routeTip" hidden></p>
+    <p class="routeFoot">보행 1.3m/s · 거리는 OSM 횡단보도 기준 · 2번 사거리 실측 주기(약 170초) 기준 추정치예요. 시간대에 따라 주기가 달라질 수 있어요.</p>
+  </section>
 
   <div class="layout">
     <section class="card diagramCard">
@@ -611,6 +653,11 @@ body{
       <text class="hint" x="330" y="410" text-anchor="middle">금호</text>
       <text class="station" x="235" y="112" text-anchor="middle">약수역 3·6호선</text>
       <path class="route" d="M333.6,377.7 L322.0,376.0 L299.0,341.0 L286.0,311.0 L266.0,282.0 L255.3,283.9 L236.0,292.0 L229.0,288.0 L225.0,278.0 L218.0,271.0 L156.0,182.0 L150.0,172.0 L145.0,165.0"/>
+      <g class="routeHi" id="routeHi" aria-hidden="true">
+        <path data-route="A" d="M172.1,103.1 L164.7,144.5 L134.1,185.1 L126.7,153.3 L106.8,138.3"/>
+        <path data-route="B" d="M172.1,103.1 L161.1,70.6 L146.9,43.5 L115.7,24.0 L131.4,92.9 L87.3,83.6 L106.8,138.3"/>
+        <path data-route="C" d="M338.6,387.7 L315.2,330.1 L255.3,283.9 L236.0,292.0 L225.0,278.0 L218.0,271.0 L156.0,182.0 L134.1,185.1 L126.7,153.3 L106.8,138.3"/>
+      </g>
       <g class="cwGhost" data-state="none" transform="translate(255.3,283.9) rotate(-30.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <text class="ghostLabel" x="236" y="316" text-anchor="middle">1번 교차로</text>
       <line class="leader" data-site="2855" data-dir="nt" x1="103.5" y1="69.0" x2="120.8" y2="83.8"/>
@@ -979,7 +1026,10 @@ body{
     recvAt: {},
     ageBias: {},
     err: null,
-    inflight: false
+    inflight: false,
+    routeMode: 'home',
+    routeFocus: null,
+    otherAt: 0
   };
   var cardRefs = {};
   var builtSite = null;
@@ -1315,6 +1365,278 @@ body{
     $('rawNote').textContent = (SITE_CONF[site] || {}).rawNote || '';
   }
 
+  /* ==== ROUTE ENGINE START (pure logic — unit-tested by work/yaksu-check/route_test.py) ==== */
+  /* 9번 출구 출근버스 최적 경로.
+     - 2번 사거리(2855) 실시간 상태 + T-Data 잔여시간(RmdrCs)이 앵커. 잔여시간이 도착 시점보다
+       짧을 때만 실측 주기·초록 길이로 다음 초록 시작 시점을 채운다(추정).
+     - 실측(2026-12-31 12:34~12:38, 170초 주기): se·nw 30초 → (47초 차량 전환) → st 35초 → (7초) → nt 41초 → (10초) → se·nw
+     - 초록이 3초 이상 남았을 때만 건너도 된다고 본다(전환 직전이면 다음 초록을 기다림). */
+  var ROUTE = {
+    speed: 1.3,
+    cycleSec: 170,
+    greenSec: { st: 35, nt: 41, se: 30, nw: 30, x22855: 30 },
+    crossM: { st: 38.5, se: 24.1, nt: 42.4, nw: 22.7, x22855: 37.2 },
+    minGreen: 3,   // 초록이 이보다 적게 남았으면 건너지 않고 다음 초록을 기다림
+    /* steps: w=도보(m), c=횡단(a=횡단보도 앞까지 도보, m=횡단+건너편 도보, 횡단 길이는 crossM).
+       거리는 OSM 횡단보도 way 실측 길이 + 출구·횡단보도 끝점 사이 거리. (출구 좌표는 T-Data/지도 출구 위치)
+       A: 집 42.9 → 4번 185.1 → 3번 → 남동(st 38.5) 55.4 → 남서(nw 22.7) 28.3 = 311.7m
+       B: 집 42.9 → 4번 185.1 → 3번 → 북동(se 24.1) 40.9 → 북서(nt 42.4) 59.5 = 328.4m
+       C: 집 42.9 → 4번 48.4 → 1번 교차로(x22855 37.2) → 5번 쪽 109.6 → 남서(nw 22.7) 28.3 = 266.4m */
+    defs: {
+      A: { short: '아래쪽', path: '3→6→9', full: '아래쪽(3→6→9)',
+           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 185.1 }, { k: 'c', g: 'st', m: 55.4, a: 16.9, nm: '남동' }, { k: 'c', g: 'nw', m: 28.3, a: 0, nm: '남서' } ] },
+      B: { short: '위쪽', path: '3→1·2→9', full: '위쪽(3→1·2→9)',
+           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 185.1 }, { k: 'c', g: 'se', m: 40.9, a: 16.8, nm: '북동' }, { k: 'c', g: 'nt', m: 59.5, a: 0, nm: '북서' } ] },
+      C: { short: '4→5번 먼저', path: '4·5→6→9', full: '4→5번 먼저(4·5→6→9)',
+           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 48.4 }, { k: 'c', g: 'x22855', m: 37.2, a: 0, nm: '1번' }, { k: 'w', m: 109.6 }, { k: 'c', g: 'nw', m: 28.3, a: 0, nm: '남서' } ] }
+    }
+  };
+
+  function fmtDur(sec) {
+    var s = Math.max(0, Math.round(sec));
+    var m = Math.floor(s / 60), r = s % 60;
+    if (m <= 0) return r + '초';
+    return m + '분 ' + r + '초';
+  }
+
+  function routeDist(steps) {
+    var d = 0;
+    for (var i = 0; i < steps.length; i++) d += steps[i].m;
+    return d;
+  }
+
+  /* 지금(0초) 기준 초록 구간 목록 [{a: 시작, b: 끝}] — 실시간 상태·잔여시간에 앵커 */
+  function routeGreenWins(stateName, remainSec, elapsed, gLen, cyc) {
+    if (typeof remainSec !== 'number' || !isFinite(remainSec)) return null;
+    var r = remainSec - elapsed;
+    var wins = [], k, a;
+    if (stateName === 'green' || stateName === 'caution') {
+      wins.push({ a: r - gLen, b: r });
+      a = r + (cyc - gLen);
+      for (k = 0; k < 6; k++) { wins.push({ a: a, b: a + gLen }); a += cyc; }
+    } else if (stateName === 'red') {
+      a = r;
+      for (k = 0; k < 6; k++) { wins.push({ a: a, b: a + gLen }); a += cyc; }
+    } else {
+      return null;
+    }
+    return wins;
+  }
+
+  /* t초에 횡단보도 앞에 도착했을 때: 기다릴 시간. 초록 잔여가 need(최소 초록 잔여) 이상일 때만 출발 */
+  function routeWait(wins, t, need) {
+    if (!wins) return null;
+    for (var i = 0; i < wins.length; i++) {
+      var w = wins[i];
+      if (t < w.a) return { wait: w.a - t, pass: false };
+      if (t < w.b && w.b - t >= need) return { wait: 0, pass: true };
+    }
+    return null;
+  }
+
+  function routeSim(steps, wins) {
+    var sp = ROUTE.speed, t = 0, wait = 0, walk = 0, marks = [];
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i];
+      if (s.k === 'w') { t += s.m / sp; walk += s.m / sp; continue; }
+      var cm = ROUTE.crossM[s.g] || 0;
+      var ap = Math.min(s.a || 0, s.m);                      // 횡단보도 앞까지 도보
+      var aft = Math.max(0, s.m - ap - cm);                  // 횡단 + 건너편에서 다음 지점까지
+      t += ap / sp; walk += ap / sp;
+      var res = routeWait(wins && wins[s.g], t, ROUTE.minGreen);
+      if (!res) return null;
+      wait += res.wait; t += res.wait;
+      marks.push({ g: s.g, nm: s.nm, wait: res.wait, pass: res.pass });
+      var dt2 = (cm + aft) / sp;
+      t += dt2; walk += dt2;
+    }
+    return { total: t, wait: wait, walk: walk, marks: marks };
+  }
+
+  /* 4→5번 먼저(C)에서 1번 신호(22855) 대기를 w1초로 가정했을 때의 총 시간 — 2번 남서는 실시간 */
+  function routeSimCNoWait(w1, wins) {
+    var sp = ROUTE.speed, steps = ROUTE.defs.C.steps, t = 0, walk = 0;
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i];
+      if (s.k === 'w') { t += s.m / sp; walk += s.m / sp; continue; }
+      var cm = ROUTE.crossM[s.g] || 0;
+      var ap = Math.min(s.a || 0, s.m);
+      var aft = Math.max(0, s.m - ap - cm);
+      t += ap / sp; walk += ap / sp;
+      if (s.g === 'x22855') {
+        t += w1;
+      } else {
+        var res = routeWait(wins && wins[s.g], t, ROUTE.minGreen);
+        if (!res) return null;
+        t += res.wait;
+      }
+      t += (cm + aft) / sp; walk += (cm + aft) / sp;
+    }
+    return { total: t, walk: walk };
+  }
+
+  function routeSub(sim, dist) {
+    var parts = [];
+    for (var i = 0; i < sim.marks.length; i++) {
+      var mk = sim.marks[i];
+      if (mk.pass) parts.push(mk.nm + ' 도착 시 초록');
+      else parts.push(mk.nm + ' 약 ' + Math.max(1, Math.round(mk.wait)) + '초 대기');
+    }
+    parts.push('도보 ' + fmtDur(sim.walk) + ' · ' + Math.round(dist) + 'm');
+    return parts.join(' · ');
+  }
+
+  /* mode: 'home' | 'exit3'
+     main: { elapsed, dirs } (2855 실시간) 또는 null
+     c:    { elapsed, st } (22855 실시간) 또는 null
+     reason: main이 null인 이유 ('loading' | 'stale' | ...) */
+  function routeAnalyze(mode, main, c, reason) {
+    var out = { ok: false, rows: [], lead: '', tip: '', top: null };
+    var defs = ROUTE.defs;
+    var ids = (mode === 'exit3') ? ['A', 'B'] : ['A', 'B', 'C'];
+    var i, id;
+
+    function stepsOf(id) {
+      var s = defs[id].steps;
+      return mode === 'exit3' ? s.slice(2) : s;
+    }
+
+    if (!main) {
+      for (i = 0; i < ids.length; i++) {
+        id = ids[i];
+        var d0 = routeDist(stepsOf(id));
+        out.rows.push({
+          id: id, name: defs[id].short + ' ' + defs[id].path,
+          timeTxt: '도보 ' + fmtDur(d0 / ROUTE.speed),
+          sub: (id === 'C' ? '1번 신호 실측 대기 · ' : '') + Math.round(d0) + 'm' + (id === 'C' ? ' (가장 짧음)' : ''),
+          na: true, top: false
+        });
+      }
+      out.lead = (reason === 'stale')
+        ? '2번 사거리 신호가 지연돼 지금은 실시간 추천을 계산할 수 없어요. 도보 시간만 보여 드려요.'
+        : '2번 사거리 신호를 불러오는 중…';
+      return out;
+    }
+
+    var wins = {};
+    var dirs = ['st', 'nt', 'se', 'nw'];
+    for (i = 0; i < dirs.length; i++) {
+      var dd = main.dirs[dirs[i]];
+      wins[dirs[i]] = dd ? routeGreenWins(dd.state, dd.remainSec, main.elapsed, ROUTE.greenSec[dirs[i]], ROUTE.cycleSec) : null;
+      if (!wins[dirs[i]]) {
+        out.lead = '2번 사거리 신호 상태를 읽지 못했어요. 잠시 후 다시 시도해 주세요.';
+        return out;
+      }
+    }
+    var cWins = null;
+    if (c && c.st) cWins = routeGreenWins(c.st.state, c.st.remainSec, c.elapsed, ROUTE.greenSec.x22855, ROUTE.cycleSec);
+    if (cWins) wins.x22855 = cWins;
+
+    var ranked = [];
+    for (i = 0; i < ids.length; i++) {
+      id = ids[i];
+      if (id === 'C' && !cWins) continue;
+      var st = stepsOf(id);
+      var sim = routeSim(st, wins);
+      if (!sim) continue;
+      ranked.push({
+        id: id, name: defs[id].short + ' ' + defs[id].path, full: defs[id].full,
+        total: sim.total, timeTxt: fmtDur(sim.total),
+        sub: routeSub(sim, routeDist(st)), na: false, top: false
+      });
+    }
+    ranked.sort(function (a, b) { return a.total - b.total; });
+    if (ranked.length) { ranked[0].top = true; out.top = ranked[0].id; out.ok = true; }
+    out.rows = ranked.slice();
+
+    if (mode !== 'exit3' && !cWins) {
+      var cd = routeDist(defs.C.steps);
+      out.rows.push({
+        id: 'C', name: defs.C.short + ' ' + defs.C.path,
+        timeTxt: '도보 ' + fmtDur(cd / ROUTE.speed),
+        sub: '1번 신호 실측 대기 · ' + Math.round(cd) + 'm (가장 짧음)',
+        na: true, top: false
+      });
+      if (ranked.length) {
+        var bestT = ranked[0].total, maxW = -1, c0 = null, w, rc;
+        for (w = 0; w <= 120; w++) {
+          rc = routeSimCNoWait(w, wins);
+          if (!rc) break;
+          if (w === 0) c0 = rc.total;
+          if (rc.total <= bestT) maxW = w;
+        }
+        if (c0 !== null && maxW < 0) {
+          out.tip = '💡 1번 신호를 바로 건너도(대기 0초) 지금은 ' + ranked[0].short + '이 ' + Math.round(c0 - bestT) + '초 빨라요.';
+        } else if (maxW >= 120) {
+          out.tip = '💡 1번 신호를 120초까지 기다려도 4→5번 먼저가 1등이에요.';
+        } else if (maxW >= 0) {
+          out.tip = '💡 1번 신호 대기가 약 ' + (Math.floor(maxW / 5) * 5) + '초 이하라면 4→5번 먼저가 1등이에요.';
+        }
+      }
+    }
+
+    if (ranked.length) {
+      var best = ranked[0], second = ranked[1];
+      var pre = (mode === 'exit3') ? '3번 출구에 지금 도착하면 ' : '지금 출발하면 ';
+      var diff = second ? Math.round(second.total - best.total) : 0;
+      if (!second) {
+        out.lead = pre + best.full + ' 경로를 추천해요!';
+      } else if (diff > 5) {
+        out.lead = pre + best.full + ' 경로가 약 ' + diff + '초 빨라요!';
+      } else {
+        out.lead = pre + (ranked.length >= 3 ? '세' : '두') + ' 경로가 거의 비슷해요 (차이 약 ' + diff + '초)';
+      }
+    } else {
+      out.lead = '지금은 경로를 계산하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    }
+    return out;
+  }
+  /* ==== ROUTE ENGINE END ==== */
+
+  var lastRouteHtml = null;
+  function renderRoute() {
+    if (!$('routeCard')) return;
+    var v2855 = viewOf('2855');
+    var v22855 = viewOf('22855');
+    var main = null, c = null, reason = null;
+    if (!v2855) reason = 'loading';
+    else if (v2855.stale) reason = 'stale';
+    else if (v2855.snap && v2855.snap.dirs) main = { elapsed: v2855.elapsed, dirs: v2855.snap.dirs };
+    if (v22855 && !v22855.stale && v22855.snap && v22855.snap.dirs && v22855.snap.dirs.st) {
+      c = { elapsed: v22855.elapsed, st: v22855.snap.dirs.st };
+    }
+    var res = routeAnalyze(state.routeMode, main, c, reason);
+
+    setText($('routeLead'), res.lead);
+
+    var html = '';
+    for (var i = 0; i < res.rows.length; i++) {
+      var r = res.rows[i];
+      var cls = 'rt' + (r.top ? ' top' : '') + (r.na ? ' na' : '') + (state.routeFocus === r.id ? ' focus' : '');
+      html += '<li><button type="button" class="' + cls + '" data-route="' + r.id + '" aria-pressed="' + (state.routeFocus === r.id ? 'true' : 'false') + '">' +
+        '<span class="rtMain">' +
+          '<span class="rtL1">' + (r.top ? '<span class="rtBadge">추천</span>' : '') + '<span class="rtName">' + r.name + '</span></span>' +
+          '<span class="rtSub">' + r.sub + '</span>' +
+        '</span>' +
+        '<span class="rtTime' + (r.na ? ' na' : '') + '">' + r.timeTxt + '</span>' +
+      '</button></li>';
+    }
+    if (html !== lastRouteHtml) { $('routeList').innerHTML = html; lastRouteHtml = html; }
+
+    var tip = $('routeTip');
+    setText(tip, res.tip || '');
+    tip.hidden = !res.tip;
+
+    var allowed = {};
+    for (var j = 0; j < res.rows.length; j++) allowed[res.rows[j].id] = 1;
+    var hi = (state.routeFocus && allowed[state.routeFocus]) ? state.routeFocus : (res.ok && res.rows.length ? res.rows[0].id : null);
+    var paths = document.querySelectorAll('#routeHi path');
+    for (var k = 0; k < paths.length; k++) {
+      var on = paths[k].getAttribute('data-route') === hi;
+      if (paths[k].classList.contains('on') !== on) paths[k].classList.toggle('on', on);
+    }
+  }
+
   function renderAll() {
     var site = state.site;
     var tabs = document.querySelectorAll('.tab');
@@ -1326,6 +1648,7 @@ body{
     if (builtSite !== site) buildCards(site);
     renderStatus();
     renderCards();
+    renderRoute();
   }
 
   /* ---- Public web build: T-Data via the Cloudflare Worker proxy, parsed in the page.
@@ -1430,7 +1753,7 @@ body{
     };
   }
 
-  function fetchSignal(site) {
+  function fetchSignal(site, quiet) {
     if (fetching[site]) return;
     fetching[site] = true;
     state.inflight = true;
@@ -1445,17 +1768,17 @@ body{
         state.inflight = false;
         var snap = buildSnapshot(site, js);
         if (snap) {
-          state.err = null;
+          if (!quiet) state.err = null;
           setSnapshot(site, snap, false);
         } else {
-          state.err = 'upstream_empty';
+          if (!quiet) state.err = 'upstream_empty';
         }
         renderAll();
       })
       .catch(function (e) {
         fetching[site] = false;
         state.inflight = false;
-        state.err = (e && e.code) ? e.code : 'network';
+        if (!quiet) state.err = (e && e.code) ? e.code : 'network';
         renderAll();
       });
   }
@@ -1486,6 +1809,8 @@ body{
         try { sessionStorage.setItem('yaksu-signal.tab', s); } catch (e) {}
         renderAll();
         fetchSignal(s);
+        if (s !== '2855') fetchSignal('2855', true);
+        if (s !== '22855') fetchSignal('22855', true);
       });
     }
 
@@ -1506,24 +1831,64 @@ body{
       })(picks[j]);
     }
 
+    var modes = document.querySelectorAll('.rmode');
+    for (var mi = 0; mi < modes.length; mi++) {
+      modes[mi].addEventListener('click', function () {
+        var mo = this.getAttribute('data-mode');
+        if (mo === state.routeMode) return;
+        state.routeMode = mo;
+        state.routeFocus = null;
+        for (var q = 0; q < modes.length; q++) modes[q].setAttribute('aria-selected', modes[q].getAttribute('data-mode') === mo ? 'true' : 'false');
+        renderRoute();
+      });
+    }
+    var rlist = $('routeList');
+    rlist.addEventListener('click', function (ev) {
+      var t = ev.target;
+      while (t && t !== rlist && !(t.getAttribute && t.getAttribute('data-route'))) t = t.parentNode;
+      if (!t || t === rlist) return;
+      var rid = t.getAttribute('data-route');
+      state.routeFocus = (state.routeFocus === rid) ? null : rid;
+      renderRoute();
+    });
+
     var btn = $('btnRefresh');
     btn.addEventListener('click', function () {
       btn.classList.remove('spin');
       void btn.offsetWidth;
       btn.classList.add('spin');
       fetchSignal(state.site);
+      if (state.site !== '2855') fetchSignal('2855', true);
+      if (state.site !== '22855') fetchSignal('22855', true);
     });
     btn.addEventListener('animationend', function () { btn.classList.remove('spin'); });
 
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) fetchSignal(state.site);
+      if (!document.hidden) {
+        fetchSignal(state.site);
+        if (state.site !== '2855') fetchSignal('2855', true);
+      }
     });
-    window.addEventListener('online', function () { fetchSignal(state.site); });
+    window.addEventListener('online', function () {
+      fetchSignal(state.site);
+      if (state.site !== '2855') fetchSignal('2855', true);
+    });
 
     renderAll();
     fetchSignal(state.site);
-    setInterval(function () { if (!document.hidden) fetchSignal(state.site); }, 5000);
-    setInterval(function () { renderStatus(); renderCards(); }, 250);
+    if (state.site !== '2855') fetchSignal('2855', true);
+    if (state.site !== '22855') fetchSignal('22855', true);
+    state.otherAt = Date.now();
+    setInterval(function () {
+      if (document.hidden) return;
+      fetchSignal(state.site);
+      if (state.site !== '2855') fetchSignal('2855', true);
+      if (state.site !== '22855' && Date.now() - (state.otherAt || 0) > 30000) {
+        state.otherAt = Date.now();
+        fetchSignal('22855', true);
+      }
+    }, 5000);
+    setInterval(function () { renderStatus(); renderCards(); renderRoute(); }, 250);
   }
 
   if (document.readyState === 'loading') {
