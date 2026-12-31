@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="약수역 1~10번 출구 지도와 4개·4·5번 출구 횡단보도 보행신호 잔여시간을 5초마다 보여 줍니다. 서울특별시 T-Data · CC BY · 참고용">
+<meta name="description" content="약수역 1~10번 출구 지도와 4개·4·5번 출구 횡단보도 보행신호 잔여시간을 3초마다(T-Data 송신 지연 보정) 보여 줍니다. 서울특별시 T-Data · CC BY · 참고용">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -986,7 +986,7 @@ body{
 
   <footer class="foot">
     <p class="caution">참고용 데이터입니다. 실제 횡단보도 신호등을 반드시 확인하세요.</p>
-    <p class="src">출처 서울특별시 T-Data · CC BY · 5초마다 자동 갱신</p>
+    <p class="src">출처 서울특별시 T-Data · CC BY · 3초마다 자동 갱신(T-Data 송신 지연은 빼서 보정)</p>
     <p class="note">횡단보도 번호는 ① 4·5번 출구, ② 남동, ③ 남서, ④ 북동, ⑤ 북서, ⑥ 7·8번 출구(실측 대기)입니다. 횡단보도 방위(북서·북동·남동·남서)는 T-Data 방향 코드(nt·se·st·nw)를 도로 방향에 맞춰 붙인 추정 위치입니다.</p>
     <p class="note">지도 데이터 © OpenStreetMap contributors (ODbL)</p>
   </footer>
@@ -1062,6 +1062,8 @@ body{
   var lastRawKey = null;
   var lastNoticeHtml = '';
   var fetching = {};
+  var lastKickAt = {};
+  var REFRESH_COOLDOWN_MS = 1500;   /* 0초를 넘긴 직후 가벼운 재조회의 최소 간격 */
 
   function $(id) { return document.getElementById(id); }
   function nowMs() {
@@ -1088,21 +1090,40 @@ body{
     state.recvAt[site] = nowMs();
     var bias = 0;
     if (fromLoad && typeof snap.fetchEpochMs === 'number') {
-      var lag = (typeof snap.lagSec === 'number') ? snap.lagSec : 0;
-      bias = Math.max(0, (Date.now() - snap.fetchEpochMs) / 1000 - lag);
+      var lag0 = lagOf(snap);
+      bias = Math.max(0, (Date.now() - snap.fetchEpochMs) / 1000 - (lag0 === null ? 0 : lag0));
     }
     state.ageBias[site] = bias;
     lastRawKey = null;
+  }
+
+  /* T-Data 송신→수신 지연(lagSec). 유한한 0 이상 숫자일 때만 인정하고, 그 밖(undefined·null·음수·NaN)은 지연 없음(null)으로 본다. */
+  function lagOf(snap) {
+    var lag = snap ? snap.lagSec : null;
+    if (typeof lag !== 'number' || !isFinite(lag) || lag < 0) return null;
+    return lag;
+  }
+  /* 보정에 쓰는 지연 상한 — 비지연 스냅샷은 age가 60초(STALE_AFTER)를 넘으면 어차피 stale 판정이므로 그 안에서만 보정한다. */
+  function corrLagOf(snap) {
+    var lag = lagOf(snap);
+    if (lag === null) return 0;
+    return Math.min(lag, STALE_AFTER);
   }
 
   function viewOf(site) {
     var snap = state.snaps[site];
     if (!snap) return null;
     var elapsed = Math.max(0, (nowMs() - state.recvAt[site]) / 1000);
-    var lag = (typeof snap.lagSec === 'number') ? snap.lagSec : Infinity;
-    var age = lag + (state.ageBias[site] || 0) + elapsed;
+    var bias = state.ageBias[site] || 0;
+    var lag = lagOf(snap);
+    /* age: 송신 후 경과(지연 + 초기 로드 보정 + 수신 후 경과) — stale 판정 전용. 지연은 여기서 한 번만 더한다. */
+    var age = (lag === null ? Infinity : lag) + bias + elapsed;
     var stale = !!snap.stale || age > STALE_AFTER;
-    return { snap: snap, elapsed: elapsed, age: age, stale: stale };
+    /* 카운트다운·경로 계산용 경과: 수신 후 경과 + 송신 지연 보정 + (초기 캐시 로드 시) 페치 후 경과.
+       T-Data의 remainSec은 송신 시점 기준이라 송신 지연(lagSec)만큼 이미 흘렀으므로 그만큼 빼고 센다. */
+    var corrLag = corrLagOf(snap);
+    var dispElapsed = elapsed + bias + corrLag;
+    return { snap: snap, elapsed: elapsed, dispElapsed: dispElapsed, corrLag: corrLag, age: age, stale: stale };
   }
 
   /* ① 22855는 T-Data가 실시간(stale:false)이면 실시간을 그대로 쓰고,
@@ -1209,6 +1230,7 @@ body{
     var snap = v.snap;
     var metaText = 'T-Data 송신 ' + (snap.sentDate ? snap.sentDate + ' ' : '') + (snap.sentTime || '—') +
       ' · 조회 ' + (snap.fetchedTime || '—');
+    if (!v.stale && v.corrLag >= 0.5) metaText += ' · 지연 보정 ' + v.corrLag.toFixed(1) + '초';
     if (state.err) metaText += ' · ' + errLabel(state.err);
     meta.textContent = metaText;
 
@@ -1309,14 +1331,16 @@ body{
     var refs = cardRefs[site] || [];
     var selDir = state.sel[site];
     var selD = null, selDv = null;
+    var expiredHit = false;
 
     for (var i = 0; i < refs.length; i++) {
       var r = refs[i];
       var d = (v && v.snap && v.snap.dirs) ? v.snap.dirs[r.dir] : null;
       var dv = est ? { phase: est.phase, secs: est.secs, pending: false }
-                   : dirView(d, v ? v.elapsed : 0, v ? v.stale : true);
+                   : dirView(d, v ? v.dispElapsed : 0, v ? v.stale : true);
       var phase = dv.phase;
       var pending = dv.pending;
+      if (pending) expiredHit = true;
       var word, secNum = '—', showUnit = false;
 
       if (!v && !est) {
@@ -1370,6 +1394,8 @@ body{
 
       if (isSel) { selD = d; selDv = dv; }
     }
+    /* 방금 0초를 넘긴 방향이 있으면(전환 직전) 3초 폴링을 기다리지 않고 가볍게 다시 조회한다 */
+    if (expiredHit) kickRefresh(site);
     renderHero(site, selD, selDv, v, est);
     renderRaw();
   }
@@ -1725,9 +1751,9 @@ body{
     var main = null, c = null, reason = null;
     if (!v2855) reason = 'loading';
     else if (v2855.stale) reason = 'stale';
-    else if (v2855.snap && v2855.snap.dirs) main = { elapsed: v2855.elapsed, dirs: v2855.snap.dirs };
+    else if (v2855.snap && v2855.snap.dirs) main = { elapsed: v2855.dispElapsed, dirs: v2855.snap.dirs };
     if (v22855 && !v22855.stale && v22855.snap && v22855.snap.dirs && v22855.snap.dirs.st) {
-      c = { elapsed: v22855.elapsed, st: v22855.snap.dirs.st };
+      c = { elapsed: v22855.dispElapsed, st: v22855.snap.dirs.st };
     }
     /* ① 22855가 지연이면 실측 추정으로 ①→③ 경로를 즉시 3파전에 넣는다 (실시간이면 위의 실시간 값 우선) */
     var est22855 = estViewOf('22855');
@@ -1740,6 +1766,9 @@ body{
         greenSec: EST_22855.greenSec, cycleSec: EST_22855.cycleSec
       };
     }
+    /* 0초를 넘긴 방향이 있으면 경로 계산도 곧바로 최신 값으로 다시 맞춘다(1.5초 쿨다운) */
+    if (main && anyExpired(v2855.snap.dirs, main.elapsed)) kickRefresh('2855');
+    if (c && !c.est && v22855 && anyExpired({ st: c.st }, c.elapsed)) kickRefresh('22855');
     var res = routeAnalyze(state.routeMode, main, c, reason);
 
     setText($('routeLead'), res.lead);
@@ -1812,6 +1841,26 @@ body{
     renderStatus();
     renderCards();
     renderRoute();
+  }
+
+  /* remainSec이 보정 경과(dispElapsed)를 지나 0초 이하가 된 방향이 하나라도 있으면 true */
+  function anyExpired(dirs, elapsedSec) {
+    if (!dirs) return false;
+    var keys = ['nt', 'st', 'se', 'nw'];
+    for (var i = 0; i < keys.length; i++) {
+      var d = dirs[keys[i]];
+      if (d && d.state && d.state !== 'none' && typeof d.remainSec === 'number' && d.remainSec - elapsedSec <= 0) return true;
+    }
+    return false;
+  }
+
+  /* 0초를 넘긴 직후의 가벼운 재조회 — 사이트별 최소 1.5초 쿨다운, 진행 중이면 건너뛴다 */
+  function kickRefresh(site) {
+    var t = Date.now();
+    if (t - (lastKickAt[site] || 0) < REFRESH_COOLDOWN_MS) return;
+    if (fetching[site]) return;
+    lastKickAt[site] = t;
+    fetchSignal(site, true);
   }
 
   /* ---- Public web build: T-Data via the Cloudflare Worker proxy, parsed in the page.
@@ -2050,7 +2099,7 @@ body{
         state.otherAt = Date.now();
         fetchSignal('22855', true);
       }
-    }, 5000);
+    }, 3000);
     setInterval(function () { renderStatus(); renderCards(); renderRoute(); }, 250);
   }
 
