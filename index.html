@@ -200,6 +200,7 @@ body{
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .badge.live{background:var(--go-bg);color:var(--go-fg)}
 .badge.stale{background:var(--warn-bg);color:var(--warn-fg)}
+.badge.est{background:var(--stale-bg);color:var(--stale-fg);box-shadow:inset 0 0 0 1px var(--stale-fg)}
 .badge.none{background:var(--none-bg);color:var(--none-fg)}
 .meta{flex:1 1 auto;min-width:0;font-size:12.5px;color:var(--quiet);line-height:1.35}
 .refresh{
@@ -435,7 +436,10 @@ body{
 .rtL1{display:flex;align-items:center;gap:6px;min-width:0}
 .rtBadge{flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--go-fg);color:var(--card);font-size:11px;font-weight:800;white-space:nowrap}
 .rtName{min-width:0;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rtSub{font-size:11.5px;color:var(--quiet);line-height:1.4}
+.rtSub{display:flex;align-items:center;gap:5px;min-width:0;font-size:11.5px;color:var(--quiet);line-height:1.4}
+.rtSubTxt{min-width:0}
+.rtEst{flex:0 0 auto;padding:1px 6px;border-radius:999px;background:var(--stale-bg);color:var(--stale-fg);font-size:10.5px;font-weight:800;white-space:nowrap}
+.rtEst[hidden]{display:none}
 .rtRight{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .rtTime{text-align:right;font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.15}
 .rt.top .rtTime{color:var(--go-fg)}
@@ -484,7 +488,7 @@ body{
     <ol class="rlist" id="routeList"></ol>
     <p class="rtTip" id="routeTip" hidden></p>
     <p class="routeFoot routeLegend">번호 ① 4·5번 출구 · ② 남동(3↔6번) · ③ 남서(6↔9번)<br>④ 북동(3↔1·2번) · ⑤ 북서(1·2↔9·10번) · ⑥ 7·8번 출구(실측 대기)</p>
-    <p class="routeFoot">보행 1.3m/s · 거리는 OSM 횡단보도 기준 · 2번 사거리 실측 주기(약 170초) 기준 추정치예요. 시간대에 따라 주기가 달라질 수 있어요.</p>
+    <p class="routeFoot">보행 1.3m/s · 거리는 OSM 횡단보도 기준 · 2번 사거리 실측 주기(약 170초) 기준 추정치예요. ① 4·5번 출구는 T-Data가 지연되면 실측(12/31 16:19, 주기 180초) 추정치로 계산해요. 시간대에 따라 주기가 달라질 수 있어요.</p>
   </section>
 
   <div class="layout">
@@ -1008,7 +1012,7 @@ body{
       cards: [
         { dir: 'st', num: '①', name: '4·5번 출구 횡단보도', exits: '5번 ↔ 4번', cw: 'cw-22855' }
       ],
-      rawNote: '4·5번 출구를 잇는 횡단보도가 어느 방향 코드인지 T-Data에 따로 표기가 없어, 동호로 남쪽에 놓인 이 횡단보도에 해당하는 st(남) 값으로 추정해 보여 줍니다. nt·se·nw는 교차로 안 다른 방향의 보행신호 값이에요.'
+      rawNote: '4·5번 출구를 잇는 횡단보도가 어느 방향 코드인지 T-Data에 따로 표기가 없어, 동호로 남쪽에 놓인 이 횡단보도에 해당하는 st(남) 값으로 추정해 보여 줍니다. nt·se·nw는 교차로 안 다른 방향의 보행신호 값이에요. 이 교차로는 T-Data가 지연되면 아래 원시 값 대신 실측 추정(주기 180초)을 보여 드려요.'
     }
   };
 
@@ -1064,6 +1068,17 @@ body{
     return (window.performance && performance.now) ? performance.now() : Date.now();
   }
   function setText(el, t) { if (el && el.textContent !== t) el.textContent = t; }
+  /* 지도 위 112px 칩의 글자가 3자리 숫자(정지 142초 등)로 칩 밖으로 넘치지 않게 폭에 맞춰 줄인다 */
+  function fitChipText(el, t) {
+    if (!el) return;
+    if (el.textContent !== t) el.textContent = t;
+    if (el.getAttribute('data-fit') === t) return;
+    el.setAttribute('data-fit', t);
+    el.style.fontSize = '';
+    var w = 0;
+    try { w = el.getComputedTextLength(); } catch (e) { w = 0; }
+    if (w > 100) el.style.fontSize = Math.max(11, Math.floor(14.5 * 100 / w * 10) / 10) + 'px';
+  }
 
   function setSnapshot(site, snap, fromLoad) {
     var prev = state.snaps[site];
@@ -1090,6 +1105,15 @@ body{
     return { snap: snap, elapsed: elapsed, age: age, stale: stale };
   }
 
+  /* ① 22855는 T-Data가 실시간(stale:false)이면 실시간을 그대로 쓰고,
+     지연(stale:true) · 수신 오류 · 60초 초과 지연이면 실측 추정으로 바꿔 보여 준다. */
+  function estViewOf(site) {
+    if (site !== '22855') return null;
+    var v = viewOf('22855');
+    if (v && !v.stale) return null;
+    return est22855At(Date.now());
+  }
+
   function dirView(d, elapsed, stale) {
     var st = (d && d.state) ? d.state : 'none';
     var remain = (d && typeof d.remainSec === 'number') ? d.remainSec : null;
@@ -1099,6 +1123,40 @@ body{
     if (rem <= 0) return { phase: 'none', secs: 0, pending: true };
     return { phase: st, secs: Math.max(1, Math.ceil(rem)), pending: false };
   }
+
+  /* ==== EST 22855 START (pure logic — unit-tested by work/yaksu-check/est_test.py) ==== */
+  /* ① 4·5번 출구(22855) 실측 추정.
+     실측(2026-12-31 KST, 초록 켜짐 16:19:48 · 깜빡임 시작 16:20:00 · 빨강 16:20:26):
+       주기 180초 = 고정 초록 0~12초 → 깜빡임(주의) 12~38초 → 정지 38~180초(142초).
+     T-Data 22855가 실시간이 아니면 (now - anchor) mod 180으로 현재 상태를 계산한다. */
+  var EST_22855 = {
+    anchorMs: Date.UTC(2026, 11, 31, 7, 19, 48),   /* 2026-12-31T16:19:48+09:00 */
+    anchorLabel: '12/31 16:19',
+    cycleSec: 180,
+    fixedGreenSec: 12,
+    greenSec: 38,        /* 고정 초록 12 + 깜빡임 26 */
+    redSec: 142
+  };
+
+  function est22855At(nowEpochMs) {
+    var cyc = EST_22855.cycleSec;
+    var pos = ((nowEpochMs - EST_22855.anchorMs) / 1000) % cyc;
+    if (pos < 0) pos += cyc;
+    var phase, endPos;
+    if (pos < EST_22855.fixedGreenSec) { phase = 'green'; endPos = EST_22855.fixedGreenSec; }
+    else if (pos < EST_22855.greenSec) { phase = 'caution'; endPos = EST_22855.greenSec; }
+    else { phase = 'red'; endPos = cyc; }
+    var remain = endPos - pos;
+    return {
+      pos: pos,
+      phase: phase,
+      remainSec: remain,
+      secs: Math.max(1, Math.ceil(remain - 1e-9)),
+      greenRemain: EST_22855.greenSec - pos,
+      nextGreenIn: pos < EST_22855.greenSec ? 0 : cyc - pos
+    };
+  }
+  /* ==== EST 22855 END ==== */
 
   function lampOf(phase, d) {
     var st = phase === 'stale' && d ? d.state : phase;
@@ -1116,7 +1174,29 @@ body{
 
   function renderStatus() {
     var v = viewOf(state.site);
+    var est = estViewOf(state.site);
     var badge = $('badge'), meta = $('meta'), notice = $('staleNotice');
+    if (est) {
+      badge.className = 'badge est';
+      badge.textContent = '실측 추정';
+      meta.textContent = '실측 추정 · ' + EST_22855.anchorLabel + ' 기준 · 주기 ' + EST_22855.cycleSec + '초';
+      var why;
+      if (v && v.snap) {
+        why = 'T-Data 송신이 ' + agoLabel(v.age) + '에 멈춰 있어요 (' +
+          (v.snap.sentDate ? v.snap.sentDate + ' ' : '') + (v.snap.sentTime || '—') + ' 기준). ';
+      } else if (state.err) {
+        why = errLabel(state.err) + ' ';
+      } else {
+        why = 'T-Data 실시간 신호를 아직 받지 못했어요. ';
+      }
+      var eh = '<strong>실측 추정으로 보여 드려요</strong>' + why +
+        '직접 잰 값(' + EST_22855.anchorLabel + ' 기준)으로 계산해요 — 고정 초록 ' + EST_22855.fixedGreenSec +
+        '초 · 깜빡임 ' + (EST_22855.greenSec - EST_22855.fixedGreenSec) + '초 · 정지 ' + EST_22855.redSec +
+        '초(주기 ' + EST_22855.cycleSec + '초). 출퇴근·평시·심야 등 시간대에 따라 실제 주기와 조금 다를 수 있어요. 실제 신호등을 꼭 확인하세요.';
+      if (eh !== lastNoticeHtml) { notice.innerHTML = eh; lastNoticeHtml = eh; }
+      notice.hidden = false;
+      return;
+    }
     if (!v) {
       badge.className = 'badge none';
       badge.textContent = state.err ? '불러오지 못했어요' : '불러오는 중…';
@@ -1223,6 +1303,7 @@ body{
   function renderCards() {
     var site = state.site;
     var v = viewOf(site);
+    var est = estViewOf(site);
     var refs = cardRefs[site] || [];
     var selDir = state.sel[site];
     var selD = null, selDv = null;
@@ -1230,12 +1311,13 @@ body{
     for (var i = 0; i < refs.length; i++) {
       var r = refs[i];
       var d = (v && v.snap && v.snap.dirs) ? v.snap.dirs[r.dir] : null;
-      var dv = dirView(d, v ? v.elapsed : 0, v ? v.stale : true);
+      var dv = est ? { phase: est.phase, secs: est.secs, pending: false }
+                   : dirView(d, v ? v.elapsed : 0, v ? v.stale : true);
       var phase = dv.phase;
       var pending = dv.pending;
       var word, secNum = '—', showUnit = false;
 
-      if (!v) {
+      if (!v && !est) {
         phase = 'none'; pending = false;
         word = state.err ? '오류' : '대기';
       } else if (pending) {
@@ -1266,25 +1348,27 @@ body{
       if (r.el.classList.contains('sel') !== isSel) r.el.classList.toggle('sel', isSel);
       r.el.setAttribute('aria-pressed', isSel ? 'true' : 'false');
 
+      /* 실측 추정은 깜빡임(주의) 구간만 번쩍인다 (고정 초록 12초에는 깜빡이지 않음) */
+      var blink = est ? (phase === 'caution')
+        : ((!v || !v.stale) && dv.secs != null &&
+          ((phase === 'green' && dv.secs <= 5) || phase === 'caution'));
       var cwEl = r.cwEl;
       if (cwEl) {
         if (cwEl.dataset.state !== phase) cwEl.dataset.state = phase;
         if (cwEl.classList.contains('sel') !== isSel) cwEl.classList.toggle('sel', isSel);
-        var blink = (!v || !v.stale) && dv.secs != null &&
-          ((phase === 'green' && dv.secs <= 5) || phase === 'caution');
         if (blink !== cwEl.classList.contains('blink')) cwEl.classList.toggle('blink', !!blink);
       }
       var chipEl = r.chipEl;
       if (chipEl) {
         if (chipEl.dataset.state !== phase) chipEl.dataset.state = phase;
         if (chipEl.classList.contains('sel') !== isSel) chipEl.classList.toggle('sel', isSel);
-        setText(r.chipTxt, chipText(site, r.dir, dv.phase, dv.secs, !!v, pending));
+        fitChipText(r.chipTxt, chipText(site, r.dir, dv.phase, dv.secs, !!v || !!est, pending));
         if (blink !== chipEl.classList.contains('blink')) chipEl.classList.toggle('blink', !!blink);
       }
 
       if (isSel) { selD = d; selDv = dv; }
     }
-    renderHero(site, selD, selDv, v);
+    renderHero(site, selD, selDv, v, est);
     renderRaw();
   }
 
@@ -1314,7 +1398,7 @@ body{
     heroDigitState = { txt: txt, ok: w > 0 };
   }
 
-  function renderHero(site, d, dv, v) {
+  function renderHero(site, d, dv, v, est) {
     var hero = $('hero');
     var cards = SITE_CONF[site].cards || [];
     var c = null;
@@ -1333,7 +1417,11 @@ body{
     if (hero.dataset.lamp !== lamp) hero.dataset.lamp = lamp;
 
     var word, digits = '--', sub = '';
-    if (!v) {
+    if (est) {
+      word = (est.phase === 'green') ? '초록 신호' : (est.phase === 'caution' ? '주의 신호(깜빡임)' : '정지 신호');
+      digits = String(dv.secs);
+      sub = '실측 추정 · ' + EST_22855.anchorLabel + ' 기준 · 주기 ' + EST_22855.cycleSec + '초';
+    } else if (!v) {
       word = state.err ? '불러오지 못했어요' : '불러오는 중';
     } else if (pending) {
       word = '전환 대기';
@@ -1558,7 +1646,10 @@ body{
       }
     }
     var cWins = null;
-    if (c && c.st) cWins = routeGreenWins(c.st.state, c.st.remainSec, c.elapsed, ROUTE.greenSec.x22855, ROUTE.cycleSec);
+    /* ①이 실측 추정이면 그 교차로의 주기(180초)·초록 길이(38초)를 쓰고, 실시간이면 기존 값 그대로 */
+    var cgLen = (c && typeof c.greenSec === 'number') ? c.greenSec : ROUTE.greenSec.x22855;
+    var cCyc = (c && typeof c.cycleSec === 'number') ? c.cycleSec : ROUTE.cycleSec;
+    if (c && c.st) cWins = routeGreenWins(c.st.state, c.st.remainSec, c.elapsed, cgLen, cCyc);
     if (cWins) wins.x22855 = cWins;
 
     var ranked = [];
@@ -1572,7 +1663,8 @@ body{
         id: id, name: defs[id].short + ' ' + defs[id].path, full: defs[id].full,
         total: sim.total, timeTxt: fmtDur(sim.total),
         walkTxt: '도보 ' + fmtDur(sim.walk) + ' · ' + Math.round(routeDist(st)) + 'm',
-        sub: routeSub(sim), na: false, top: false
+        sub: routeSub(sim), na: false, top: false,
+        est: !!(id === 'C' && c && c.est)
       });
     }
     ranked.sort(function (a, b) { return a.total - b.total; });
@@ -1635,6 +1727,17 @@ body{
     if (v22855 && !v22855.stale && v22855.snap && v22855.snap.dirs && v22855.snap.dirs.st) {
       c = { elapsed: v22855.elapsed, st: v22855.snap.dirs.st };
     }
+    /* ① 22855가 지연이면 실측 추정으로 ①→③ 경로를 즉시 3파전에 넣는다 (실시간이면 위의 실시간 값 우선) */
+    var est22855 = estViewOf('22855');
+    if (est22855) {
+      var inWalk = est22855.phase === 'green' || est22855.phase === 'caution';
+      c = {
+        elapsed: 0, est: true,
+        st: inWalk ? { state: 'green', remainSec: est22855.greenRemain }
+                   : { state: 'red', remainSec: est22855.nextGreenIn },
+        greenSec: EST_22855.greenSec, cycleSec: EST_22855.cycleSec
+      };
+    }
     var res = routeAnalyze(state.routeMode, main, c, reason);
 
     setText($('routeLead'), res.lead);
@@ -1653,7 +1756,7 @@ body{
         html += '<li><button type="button" class="rt' + (r.top ? ' top' : '') + (r.na ? ' na' : '') + '" data-route="' + r.id + '">' +
           '<span class="rtMain">' +
             '<span class="rtL1">' + (r.top ? '<span class="rtBadge">추천</span>' : '') + '<span class="rtName"></span></span>' +
-            '<span class="rtSub"></span>' +
+            '<span class="rtSub"><span class="rtEst" hidden>실측 추정</span><span class="rtSubTxt"></span></span>' +
           '</span>' +
           '<span class="rtRight">' +
             '<span class="rtTime' + (r.na ? ' na' : '') + '"></span>' +
@@ -1670,7 +1773,9 @@ body{
     for (var k = 0; k < res.rows.length && k < routeRowEls.length; k++) {
       var el = routeRowEls[k], row = res.rows[k];
       setText(el.querySelector('.rtName'), row.name);
-      setText(el.querySelector('.rtSub'), row.sub);
+      setText(el.querySelector('.rtSubTxt'), row.sub);
+      var estEl = el.querySelector('.rtEst');
+      if (estEl && estEl.hidden === !!row.est) estEl.hidden = !row.est;
       setText(el.querySelector('.rtTime'), row.timeTxt);
       setText(el.querySelector('.rtWalk'), row.walkTxt || '');
       var foc = state.routeFocus === row.id;
