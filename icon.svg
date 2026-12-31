@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><style><![CDATA[
+.bg{fill:#111827}
+.housing{fill:#060A12;stroke:#3A4A63;stroke-width:9}
+.lensRed{fill:#FF4034}
+.lensGreen{fill:#22D06A}
+.fig .head{fill:currentColor}
+.fig path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.fig .torso{stroke-width:24}
+.fig .limb{stroke-width:14}
+.figRed{color:#3B0A07}
+.figGreen{color:#04331C}
+]]></style>
+  <rect class="bg" x="0" y="0" width="512" height="512" rx="112"/>
+  <rect class="housing" x="136" y="42" width="240" height="428" rx="52"/>
+  <circle class="lensRed" cx="256" cy="158" r="86"/>
+  <circle class="lensGreen" cx="256" cy="354" r="86"/>
+  <g class="fig figRed">
+    <circle class="head" cx="256" cy="112.6" r="13.8"/>
+    <path class="torso" d="M256 132 v33"/>
+    <path class="limb" d="M256 164 l-15 35 M256 164 l15 35"/>
+    <path class="limb" d="M256 139 l-22 22 M256 139 l22 22"/>
+  </g>
+  <g class="fig figGreen">
+    <circle class="head" cx="260.3" cy="308.6" r="13.8"/>
+    <path class="torso" d="M258 328 l-4 32"/>
+    <path class="limb" d="M254 360 l19 35 M254 360 l-22 33"/>
+    <path class="limb" d="M256 334 l24 17 M256 334 l-24 -6"/>
+  </g>
+</svg>

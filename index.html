@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="약수역 1~10번 출구 지도와 4개·4·5번 출구 횡단보도 보행신호 잔여시간을 5초마다 보여 줍니다. 서울특별시 T-Data · CC BY · 참고용">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="약수역 신호등">
+<meta name="mobile-web-app-capable" content="yes">
 <title>약수역 신호등</title>
+<meta name="theme-color" content="#111827">
 <style>
 /* A high-contrast street sign: the map is dark asphalt on a pale sidewalk block,
    the only saturated color is the live signal state (green / red / amber). */
@@ -446,14 +454,11 @@ body{
       <rect class="bldg" x="148.3" y="-2.5" width="13.9" height="12.5" rx="1.6" transform="rotate(-66.2 155.2 3.8)"/>
       <rect class="bldg" x="298.3" y="-1.5" width="20.1" height="10.2" rx="1.6" transform="rotate(24.7 308.4 3.5)"/>
       <rect class="bldg" x="36.2" y="20.1" width="19.5" height="15.2" rx="1.6" transform="rotate(-31.7 45.9 27.8)"/>
-      <rect class="bldg" x="214.9" y="19.7" width="13.5" height="12.2" rx="1.6" transform="rotate(24.8 221.7 25.8)"/>
       <rect class="bldg" x="281.4" y="19.8" width="17.1" height="15.6" rx="1.6" transform="rotate(24.8 290.0 27.6)"/>
-      <rect class="bldg" x="225.2" y="35.9" width="12.7" height="16.8" rx="1.6" transform="rotate(24.9 231.5 44.3)"/>
       <rect class="bldg" x="247.0" y="42.7" width="14.8" height="11.9" rx="1.6" transform="rotate(24.8 254.4 48.7)"/>
       <rect class="bldg" x="276.6" y="37.2" width="12.5" height="12.2" rx="1.6" transform="rotate(24.8 282.9 43.3)"/>
       <rect class="bldg" x="297.6" y="41.9" width="15.8" height="14.7" rx="1.6" transform="rotate(0.0 305.5 49.3)"/>
       <rect class="bldg" x="8.8" y="60.8" width="19.4" height="11.4" rx="1.6" transform="rotate(-57.6 18.6 66.5)"/>
-      <rect class="bldg" x="60.8" y="58.6" width="14.2" height="11.8" rx="1.6" transform="rotate(-31.7 67.9 64.5)"/>
       <rect class="bldg" x="232.8" y="57.4" width="20.4" height="10.2" rx="1.6" transform="rotate(24.9 243.0 62.5)"/>
       <rect class="bldg" x="254.3" y="57.8" width="19.6" height="15.4" rx="1.6" transform="rotate(24.9 264.1 65.5)"/>
       <rect class="bldg" x="283.8" y="56.7" width="16.0" height="12.5" rx="1.6" transform="rotate(24.9 291.8 63.0)"/>
@@ -513,7 +518,6 @@ body{
       <rect class="bldg" x="314.4" y="301.2" width="12.9" height="10.1" rx="1.6" transform="rotate(56.9 320.9 306.3)"/>
       <rect class="bldg" x="74.7" y="321.4" width="12.6" height="12.5" rx="1.6" transform="rotate(-66.1 81.0 327.6)"/>
       <rect class="bldg" x="97.0" y="321.9" width="15.4" height="11.3" rx="1.6" transform="rotate(-59.8 104.7 327.5)"/>
-      <rect class="bldg" x="222.9" y="318.1" width="19.6" height="10.6" rx="1.6" transform="rotate(-64.6 232.7 323.4)"/>
       <rect class="bldg" x="58.7" y="343.0" width="12.0" height="11.1" rx="1.6" transform="rotate(-48.6 64.7 348.5)"/>
       <rect class="bldg" x="84.9" y="336.6" width="13.9" height="13.7" rx="1.6" transform="rotate(-50.6 91.9 343.5)"/>
       <rect class="bldg" x="55.7" y="380.5" width="16.7" height="16.4" rx="1.6" transform="rotate(-58.4 64.0 388.7)"/>
@@ -609,10 +613,10 @@ body{
       <path class="route" d="M333.6,377.7 L322.0,376.0 L299.0,341.0 L286.0,311.0 L266.0,282.0 L255.3,283.9 L236.0,292.0 L229.0,288.0 L225.0,278.0 L218.0,271.0 L156.0,182.0 L150.0,172.0 L145.0,165.0"/>
       <g class="cwGhost" data-state="none" transform="translate(255.3,283.9) rotate(-30.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <text class="ghostLabel" x="236" y="316" text-anchor="middle">1번 교차로</text>
-      <line class="leader" data-site="2855" data-dir="nt" x1="107.8" y1="69.0" x2="121.6" y2="82.9"/>
-      <line class="leader" data-site="2855" data-dir="se" x1="176.8" y1="60.0" x2="172.7" y2="62.8"/>
+      <line class="leader" data-site="2855" data-dir="nt" x1="104.1" y1="69.0" x2="120.9" y2="83.7"/>
+      <line class="leader" data-site="2855" data-dir="se" x1="180.5" y1="60.0" x2="173.4" y2="63.9"/>
       
-      <line class="leader" data-site="2855" data-dir="st" x1="175.7" y1="159.0" x2="173.1" y2="155.7"/>
+      <line class="leader" data-site="2855" data-dir="st" x1="179.6" y1="160.0" x2="174.4" y2="154.6"/>
       <g class="cw" id="cw-2855-nt" data-site="2855" data-dir="nt" data-state="none" tabindex="0" role="button" aria-label="북서 횡단보도" transform="translate(131.4,92.9) rotate(-59.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <g class="cw" id="cw-2855-se" data-site="2855" data-dir="se" data-state="none" tabindex="0" role="button" aria-label="북동 횡단보도" transform="translate(161.1,70.6) rotate(26.6)"><rect class="halo" x="-15.5" y="-11.5" width="31.0" height="23.0" rx="7"/><rect class="band" x="-12.0" y="-8.0" width="24.0" height="16.0" rx="5"/><path class="stripes" d="M-6.8,-4.6 h2.6 v9.2 h-2.6 z M-1.6,-4.6 h2.6 v9.2 h-2.6 z M3.6,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-16.0" y="-22.0" width="32.0" height="44.0"/></g>
       <g class="cw" id="cw-2855-nw" data-site="2855" data-dir="nw" data-state="none" tabindex="0" role="button" aria-label="남서 횡단보도" transform="translate(126.7,153.3) rotate(31.2)"><rect class="halo" x="-13.5" y="-11.0" width="27.0" height="22.0" rx="7"/><rect class="band" x="-10.0" y="-7.5" width="20.0" height="15.0" rx="5"/><path class="stripes" d="M-6.8,-4.1 h2.6 v8.2 h-2.6 z M-1.6,-4.1 h2.6 v8.2 h-2.6 z M3.6,-4.1 h2.6 v8.2 h-2.6 z"/><rect class="hit" x="-14.0" y="-21.5" width="28.0" height="43.0"/></g>
@@ -641,10 +645,10 @@ body{
       </g>
       <g class="compass" transform="translate(335,27)"><circle class="compassBg" r="15"/><text class="compassN" x="0" y="-3.4" text-anchor="middle">N</text><path class="compassArrow" d="M0,0.5 L5.2,11.5 L0,8.4 L-5.2,11.5 Z"/></g>
       </g>
-      <g class="chip" id="chip-2855-nt" data-site="2855" data-dir="nt" data-state="none" aria-hidden="true" transform="translate(93,54)"><rect class="chipBg" x="-38" y="-15" width="76" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-40" y="-25" width="80" height="50"/></g>
-      <g class="chip" id="chip-2855-se" data-site="2855" data-dir="se" data-state="none" aria-hidden="true" transform="translate(199,45)"><rect class="chipBg" x="-38" y="-15" width="76" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-40" y="-25" width="80" height="50"/></g>
-      <g class="chip" id="chip-2855-nw" data-site="2855" data-dir="nw" data-state="none" aria-hidden="true" transform="translate(81,174)"><rect class="chipBg" x="-38" y="-15" width="76" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-40" y="-25" width="80" height="50"/></g>
-      <g class="chip" id="chip-2855-st" data-site="2855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(187,174)"><rect class="chipBg" x="-38" y="-15" width="76" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-40" y="-25" width="80" height="50"/></g>
+      <g class="chip" id="chip-2855-nt" data-site="2855" data-dir="nt" data-state="none" aria-hidden="true" transform="translate(87,54)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
+      <g class="chip" id="chip-2855-se" data-site="2855" data-dir="se" data-state="none" aria-hidden="true" transform="translate(208,45)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
+      <g class="chip" id="chip-2855-nw" data-site="2855" data-dir="nw" data-state="none" aria-hidden="true" transform="translate(75,173)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
+      <g class="chip" id="chip-2855-st" data-site="2855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(194,175)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
       </svg>
       <svg id="dia-22855" class="diagram is-hidden" viewBox="0 0 360 420" role="img" aria-label="약수역 1~10번 출구와 우리 집, 횡단보도 약도">
       <defs><clipPath id="mapClip-22855"><rect x="0" y="0" width="360" height="420" rx="14"/></clipPath></defs>
@@ -668,14 +672,11 @@ body{
       <rect class="bldg" x="148.3" y="-2.5" width="13.9" height="12.5" rx="1.6" transform="rotate(-66.2 155.2 3.8)"/>
       <rect class="bldg" x="298.3" y="-1.5" width="20.1" height="10.2" rx="1.6" transform="rotate(24.7 308.4 3.5)"/>
       <rect class="bldg" x="36.2" y="20.1" width="19.5" height="15.2" rx="1.6" transform="rotate(-31.7 45.9 27.8)"/>
-      <rect class="bldg" x="214.9" y="19.7" width="13.5" height="12.2" rx="1.6" transform="rotate(24.8 221.7 25.8)"/>
       <rect class="bldg" x="281.4" y="19.8" width="17.1" height="15.6" rx="1.6" transform="rotate(24.8 290.0 27.6)"/>
-      <rect class="bldg" x="225.2" y="35.9" width="12.7" height="16.8" rx="1.6" transform="rotate(24.9 231.5 44.3)"/>
       <rect class="bldg" x="247.0" y="42.7" width="14.8" height="11.9" rx="1.6" transform="rotate(24.8 254.4 48.7)"/>
       <rect class="bldg" x="276.6" y="37.2" width="12.5" height="12.2" rx="1.6" transform="rotate(24.8 282.9 43.3)"/>
       <rect class="bldg" x="297.6" y="41.9" width="15.8" height="14.7" rx="1.6" transform="rotate(0.0 305.5 49.3)"/>
       <rect class="bldg" x="8.8" y="60.8" width="19.4" height="11.4" rx="1.6" transform="rotate(-57.6 18.6 66.5)"/>
-      <rect class="bldg" x="60.8" y="58.6" width="14.2" height="11.8" rx="1.6" transform="rotate(-31.7 67.9 64.5)"/>
       <rect class="bldg" x="232.8" y="57.4" width="20.4" height="10.2" rx="1.6" transform="rotate(24.9 243.0 62.5)"/>
       <rect class="bldg" x="254.3" y="57.8" width="19.6" height="15.4" rx="1.6" transform="rotate(24.9 264.1 65.5)"/>
       <rect class="bldg" x="283.8" y="56.7" width="16.0" height="12.5" rx="1.6" transform="rotate(24.9 291.8 63.0)"/>
@@ -735,7 +736,6 @@ body{
       <rect class="bldg" x="314.4" y="301.2" width="12.9" height="10.1" rx="1.6" transform="rotate(56.9 320.9 306.3)"/>
       <rect class="bldg" x="74.7" y="321.4" width="12.6" height="12.5" rx="1.6" transform="rotate(-66.1 81.0 327.6)"/>
       <rect class="bldg" x="97.0" y="321.9" width="15.4" height="11.3" rx="1.6" transform="rotate(-59.8 104.7 327.5)"/>
-      <rect class="bldg" x="222.9" y="318.1" width="19.6" height="10.6" rx="1.6" transform="rotate(-64.6 232.7 323.4)"/>
       <rect class="bldg" x="58.7" y="343.0" width="12.0" height="11.1" rx="1.6" transform="rotate(-48.6 64.7 348.5)"/>
       <rect class="bldg" x="84.9" y="336.6" width="13.9" height="13.7" rx="1.6" transform="rotate(-50.6 91.9 343.5)"/>
       <rect class="bldg" x="55.7" y="380.5" width="16.7" height="16.4" rx="1.6" transform="rotate(-58.4 64.0 388.7)"/>
@@ -860,7 +860,7 @@ body{
       </g>
       <g class="compass" transform="translate(335,27)"><circle class="compassBg" r="15"/><text class="compassN" x="0" y="-3.4" text-anchor="middle">N</text><path class="compassArrow" d="M0,0.5 L5.2,11.5 L0,8.4 L-5.2,11.5 Z"/></g>
       </g>
-      <g class="chip" id="chip-22855" data-site="22855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(255,312)"><rect class="chipBg" x="-38" y="-15" width="76" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-40" y="-25" width="80" height="50"/></g>
+      <g class="chip" id="chip-22855" data-site="22855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(255,313)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
       </svg>
       <p class="mapHint">횡단보도를 누르면 큰 신호등이 바뀝니다</p>
     </section>
@@ -868,7 +868,7 @@ body{
     <div class="col">
       <section class="card hero" id="hero" data-state="none" data-lamp="none" aria-label="선택한 횡단보도 신호등">
         <div class="heroSignal">
-          <svg class="sig" viewBox="0 0 250 232" aria-hidden="true">
+          <svg class="sig" viewBox="0 0 262 232" aria-hidden="true">
             <rect class="housing" x="10" y="8" width="104" height="216" rx="18"/>
             <circle class="glow glowRed" cx="62" cy="70" r="47"/>
             <circle class="lensRed" cx="62" cy="70" r="38"/>
@@ -886,9 +886,9 @@ body{
               <path class="limb" d="M61 165 l9 16 M61 165 l-10 15"/>
               <path class="limb" d="M62 153 l11 8 M62 153 l-11 -3"/>
             </g>
-            <rect class="panel" x="124" y="42" width="116" height="148" rx="16"/>
-            <text class="digits" id="heroDigits" x="182" y="130" text-anchor="middle">--</text>
-            <text class="unit" x="182" y="174" text-anchor="middle">초</text>
+            <rect class="panel" x="124" y="42" width="128" height="148" rx="16"/>
+            <text class="digits" id="heroDigits" x="188" y="130" text-anchor="middle">--</text>
+            <text class="unit" x="188" y="174" text-anchor="middle">초</text>
           </svg>
         </div>
         <div class="heroInfo">
@@ -1215,6 +1215,32 @@ body{
     renderRaw();
   }
 
+  /* LED readout: shrink for 3 digits, and measure-fit so even wide fallback fonts stay inside the panel */
+  var HERO_DIGIT_BASE = 94, HERO_DIGIT_MAXW = 104;
+  var heroDigitState = null;
+  function fitHeroDigits(el, txt) {
+    if (!el) return;
+    if (heroDigitState && heroDigitState.txt === txt && heroDigitState.ok) return;
+    if (el.textContent !== txt) el.textContent = txt;
+    var n = String(txt).length;
+    var fs = n >= 4 ? 46 : (n === 3 ? 72 : HERO_DIGIT_BASE);
+    el.removeAttribute('textLength');
+    el.removeAttribute('lengthAdjust');
+    el.style.fontSize = fs + 'px';
+    var w = 0;
+    try { w = el.getComputedTextLength(); } catch (e) { w = 0; }
+    if (w > HERO_DIGIT_MAXW) {
+      fs = Math.max(30, Math.floor(fs * HERO_DIGIT_MAXW / w * 10) / 10);
+      el.style.fontSize = fs + 'px';
+      try { w = el.getComputedTextLength(); } catch (e) { w = 0; }
+      if (w > HERO_DIGIT_MAXW) {
+        el.setAttribute('textLength', String(HERO_DIGIT_MAXW));
+        el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
+    }
+    heroDigitState = { txt: txt, ok: w > 0 };
+  }
+
   function renderHero(site, d, dv, v) {
     var hero = $('hero');
     var cards = SITE_CONF[site].cards || [];
@@ -1258,7 +1284,7 @@ body{
     setText($('heroName'), c.name);
     setText($('heroExits'), c.exits + ' 출구');
     setText($('heroWord'), word);
-    setText($('heroDigits'), digits);
+    fitHeroDigits($('heroDigits'), digits);
     var subEl = $('heroSub');
     setText(subEl, sub);
     subEl.hidden = !sub;

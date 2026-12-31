@@ -10,6 +10,8 @@
 ## 구성
 
 - `index.html` — 페이지 전체(지도 SVG 포함, 외부 스크립트·폰트 없음)
+- `icon.svg` · `icon-192.png` · `icon-512.png` · `apple-touch-icon.png` · `favicon.png` — 홈 화면 바로가기용 신호등 아이콘(빨간 정지·초록 보행)
+- `manifest.json` — PWA 매니페스트(홈 화면에 추가 시 이름 '약수역 신호등', standalone 표시)
 - 실시간 데이터는 Cloudflare Worker 프록시(`yaksu-signal-proxy.yaksu-signal-cs.workers.dev`)를 거쳐 받습니다. 서울시 인증키는 Worker Secret에만 저장되어 있으며 이 저장소에는 없습니다.
 - T-Data 응답(JSON)은 페이지 안에서 정규화합니다: 보행등 상태(`*PdsgStatNm`), 잔여시간(`*PdsgRmdrCs / 10`), 송신 시각(`trsmYear/Mt/Dy/Tm/Ms`, KST) 기준 60초를 넘기면 '송신 지연'으로 표시합니다.
 
