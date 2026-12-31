@@ -49,6 +49,7 @@
   --map-ghostlabel:#837D72;
   --map-route:#2F6FE0;
   --map-hi:#16A34A;
+  --rt-badge:#0B7A43;
   --map-leader:#9AA0AA;
   --exit-bg:#FFD400;
   --exit-fg:#181818;
@@ -115,6 +116,7 @@
     --map-ghostlabel:#8E97A8;
     --map-route:#6AA6FF;
     --map-hi:#4ADE80;
+    --rt-badge:#12854A;
     --map-leader:#6B7484;
     --exit-bg:#FFD400;
     --exit-fg:#181818;
@@ -273,6 +275,15 @@ body{
 .cw[data-state="caution"] .band{fill:var(--cw-band-caution)}
 .cw[data-state="stale"] .band{fill:var(--cw-band-stale)}
 .cw:focus-visible .halo{stroke-width:2.5}
+.cw .rtRing,.cwGhost .rtRing{fill:none;stroke:var(--map-hi);stroke-width:0}
+.cw.rtHi .rtRing,.cwGhost.rtHi .rtRing{stroke-width:2.8}
+.cw.rtDim,.cwGhost.rtDim{opacity:.5}
+.cwGhost.rtHi .band{fill:var(--map-hi);stroke:var(--map-hi)}
+.cwGhost.rtHi .stripes{opacity:.95}
+.rtStep{opacity:0;pointer-events:none;transition:opacity .18s}
+.rtStep.on{opacity:1}
+.rtStep circle{fill:#FFFFFF;stroke:var(--rt-badge);stroke-width:2.2}
+.rtStep text{fill:var(--rt-badge);font-size:11.5px;font-weight:800;font-family:Pretendard, system-ui, sans-serif}
 
 .exit .exitRing{fill:var(--exit-ring)}
 .exit .exitBg{fill:var(--exit-bg);stroke:var(--exit-edge);stroke-width:1}
@@ -448,9 +459,9 @@ body{
 .rtWalk:empty{display:none}
 .rtTip{margin:0;font-size:12.5px;font-weight:700;line-height:1.4}
 .routeFoot{margin:0;font-size:11.5px;color:var(--quiet);line-height:1.45}
-.routeHi path{fill:none;stroke:var(--map-hi);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .18s;pointer-events:none}
-.routeHi path.on{opacity:.32}
-@media (prefers-reduced-motion: reduce){.routeHi path{transition:none}.rt{transition:none}}
+.routeHi path{fill:none;stroke:var(--map-hi);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 6;opacity:0;transition:opacity .18s;pointer-events:none}
+.routeHi path.on{opacity:.95}
+@media (prefers-reduced-motion: reduce){.routeHi path{transition:none}.rt{transition:none}.rtStep{transition:none}}
 </style>
 </head>
 <body>
@@ -487,7 +498,7 @@ body{
     <p class="routeLead" id="routeLead">2번 사거리 신호를 불러오는 중…</p>
     <ol class="rlist" id="routeList"></ol>
     <p class="rtTip" id="routeTip" hidden></p>
-    <p class="routeFoot routeLegend">번호 ① 4·5번 출구 · ② 남동(3↔6번) · ③ 남서(6↔9번)<br>④ 북동(3↔1·2번) · ⑤ 북서(1·2↔9·10번) · ⑥ 7·8번 출구(실측 대기)</p>
+    <p class="routeFoot routeLegend">번호 ① 4·5번 출구 · ② 남동(3↔6번) · ③ 남서(6↔9번)<br>④ 북동(3↔1·2번) · ⑤ 북서(1·2↔9·10번) · ⑥ 7·8번 출구(실측 대기)<br>지도에서 초록 테두리와 순서 번호(1→2)가 붙은 횡단보도 2곳을 건너는 경로예요.</p>
     <p class="routeFoot">보행 1.3m/s · 거리는 OSM 횡단보도 기준 · 2번 사거리 실측 주기(약 170초) 기준 추정치예요. ① 4·5번 출구는 T-Data가 지연되면 실측(12/31 17:24, 주기 180초) 추정치로 계산해요. 16:19·17:24 두 번 실측 모두 주기 180초·총 초록 38초였지만, 시간대에 따라 약 65초 위상 차이가 있을 수 있어요.</p>
   </section>
 
@@ -669,21 +680,21 @@ body{
       <text class="station" x="235" y="112" text-anchor="middle">약수역 3·6호선</text>
       <path class="route" d="M333.6,377.7 L322.0,376.0 L299.0,341.0 L286.0,311.0 L266.0,282.0 L255.3,283.9 L236.0,292.0 L229.0,288.0 L225.0,278.0 L218.0,271.0 L156.0,182.0 L150.0,172.0 L145.0,165.0"/>
       <g class="routeHi" id="routeHi" aria-hidden="true">
-        <path data-route="A" d="M172.1,103.1 L164.7,144.5 L134.1,185.1 L126.7,153.3 L106.8,138.3"/>
-        <path data-route="B" d="M172.1,103.1 L161.1,70.6 L146.9,43.5 L115.7,24.0 L131.4,92.9 L87.3,83.6 L106.8,138.3"/>
-        <path data-route="C" d="M338.6,387.7 L315.2,330.1 L255.3,283.9 L236.0,292.0 L225.0,278.0 L218.0,271.0 L156.0,182.0 L134.1,185.1 L126.7,153.3 L106.8,138.3"/>
+        <path data-route="A" d="M172.1,103.1 L181.8,107.0 L184.2,124.5 L164.7,144.5 L145.3,164.5 L124.1,151.7 L117.2,147.5 L106.8,138.3"/>
+        <path data-route="B" d="M172.1,103.1 L181.8,107.0 L183.0,83.6 L179.6,79.9 L161.1,70.6 L148.3,64.2 L131.4,92.9 L117.2,117.1 L117.2,138.3 L106.8,138.3"/>
+        <path data-route="C" d="M338.6,387.7 L315.2,330.1 L280.8,268.9 L255.3,284.0 L234.4,296.2 L229.3,288.6 L225.0,278.5 L218.1,271.3 L155.5,181.4 L150.0,172.3 L145.3,164.5 L124.1,151.7 L117.2,147.5 L106.8,138.3"/>
       </g>
-      <g class="cwGhost" data-state="none" transform="translate(255.3,283.9) rotate(-30.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
+      <g class="cwGhost" data-cw="x22855" data-state="none" transform="translate(255.3,283.9) rotate(-30.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="rtRing" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <text class="ghostLabel" x="221" y="316" text-anchor="start">1번 교차로</text>
       <g class="cwGhost cwGhost6" data-state="none" transform="translate(45.0,332.1) rotate(42.9)"><rect class="band" x="-11.0" y="-7.0" width="22.0" height="14.0" rx="5"/><path class="stripes" d="M-6.8,-3.6 h2.6 v7.2 h-2.6 z M-1.6,-3.6 h2.6 v7.2 h-2.6 z M3.6,-3.6 h2.6 v7.2 h-2.6 z"/></g>
       <line class="leader" data-site="2855" data-dir="nt" x1="98.3" y1="69.0" x2="120.0" y2="84.7"/>
       <line class="leader" data-site="2855" data-dir="se" x1="184.5" y1="60.0" x2="173.8" y2="64.8"/>
       
       <line class="leader" data-site="2855" data-dir="st" x1="185.0" y1="160.5" x2="175.7" y2="153.2"/>
-      <g class="cw" id="cw-2855-nt" data-site="2855" data-dir="nt" data-state="none" tabindex="0" role="button" aria-label="⑤ 북서 횡단보도" transform="translate(131.4,92.9) rotate(-59.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
-      <g class="cw" id="cw-2855-se" data-site="2855" data-dir="se" data-state="none" tabindex="0" role="button" aria-label="④ 북동 횡단보도" transform="translate(161.1,70.6) rotate(26.6)"><rect class="halo" x="-15.5" y="-11.5" width="31.0" height="23.0" rx="7"/><rect class="band" x="-12.0" y="-8.0" width="24.0" height="16.0" rx="5"/><path class="stripes" d="M-6.8,-4.6 h2.6 v9.2 h-2.6 z M-1.6,-4.6 h2.6 v9.2 h-2.6 z M3.6,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-16.0" y="-22.0" width="32.0" height="44.0"/></g>
-      <g class="cw" id="cw-2855-nw" data-site="2855" data-dir="nw" data-state="none" tabindex="0" role="button" aria-label="③ 남서 횡단보도" transform="translate(126.7,153.3) rotate(31.2)"><rect class="halo" x="-13.5" y="-11.0" width="27.0" height="22.0" rx="7"/><rect class="band" x="-10.0" y="-7.5" width="20.0" height="15.0" rx="5"/><path class="stripes" d="M-6.8,-4.1 h2.6 v8.2 h-2.6 z M-1.6,-4.1 h2.6 v8.2 h-2.6 z M3.6,-4.1 h2.6 v8.2 h-2.6 z"/><rect class="hit" x="-14.0" y="-21.5" width="28.0" height="43.0"/></g>
-      <g class="cw" id="cw-2855-st" data-site="2855" data-dir="st" data-state="none" tabindex="0" role="button" aria-label="② 남동 횡단보도" transform="translate(164.7,144.5) rotate(-45.8)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
+      <g class="cw" id="cw-2855-nt" data-site="2855" data-dir="nt" data-state="none" tabindex="0" role="button" aria-label="⑤ 북서 횡단보도" transform="translate(131.4,92.9) rotate(-59.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="rtRing" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
+      <g class="cw" id="cw-2855-se" data-site="2855" data-dir="se" data-state="none" tabindex="0" role="button" aria-label="④ 북동 횡단보도" transform="translate(161.1,70.6) rotate(26.6)"><rect class="halo" x="-15.5" y="-11.5" width="31.0" height="23.0" rx="7"/><rect class="rtRing" x="-15.5" y="-11.5" width="31.0" height="23.0" rx="7"/><rect class="band" x="-12.0" y="-8.0" width="24.0" height="16.0" rx="5"/><path class="stripes" d="M-6.8,-4.6 h2.6 v9.2 h-2.6 z M-1.6,-4.6 h2.6 v9.2 h-2.6 z M3.6,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-16.0" y="-22.0" width="32.0" height="44.0"/></g>
+      <g class="cw" id="cw-2855-nw" data-site="2855" data-dir="nw" data-state="none" tabindex="0" role="button" aria-label="③ 남서 횡단보도" transform="translate(126.7,153.3) rotate(31.2)"><rect class="halo" x="-13.5" y="-11.0" width="27.0" height="22.0" rx="7"/><rect class="rtRing" x="-13.5" y="-11.0" width="27.0" height="22.0" rx="7"/><rect class="band" x="-10.0" y="-7.5" width="20.0" height="15.0" rx="5"/><path class="stripes" d="M-6.8,-4.1 h2.6 v8.2 h-2.6 z M-1.6,-4.1 h2.6 v8.2 h-2.6 z M3.6,-4.1 h2.6 v8.2 h-2.6 z"/><rect class="hit" x="-14.0" y="-21.5" width="28.0" height="43.0"/></g>
+      <g class="cw" id="cw-2855-st" data-site="2855" data-dir="st" data-state="none" tabindex="0" role="button" aria-label="② 남동 횡단보도" transform="translate(164.7,144.5) rotate(-45.8)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="rtRing" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <g class="exits">
       <g class="exit" transform="translate(115.7,24.0)"><rect class="exitRing" x="-13.0" y="-13" width="26" height="26" rx="9"/><rect class="exitBg" x="-11.0" y="-11" width="22" height="22" rx="7"/><text x="0" y="4.4" text-anchor="middle">1</text></g>
       <g class="exit" transform="translate(146.9,43.5)"><rect class="exitRing" x="-13.0" y="-13" width="26" height="26" rx="9"/><rect class="exitBg" x="-11.0" y="-11" width="22" height="22" rx="7"/><text x="0" y="4.4" text-anchor="middle">2</text></g>
@@ -710,6 +721,13 @@ body{
       <g class="cwnumLayer">
       <g class="cwnum" aria-hidden="true" transform="translate(209.0,312.4)"><circle r="9.0"/><text y="4.3" text-anchor="middle">1</text></g>
       <g class="cwnum" aria-hidden="true" transform="translate(55.0,317.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">6</text></g>
+      </g>
+      <g class="rtStepper" aria-hidden="true">
+      <g class="rtStep" data-cw="st" transform="translate(164.7,144.5)"><circle r="7.5"/><text y="4.2" text-anchor="middle">1</text></g>
+      <g class="rtStep" data-cw="se" transform="translate(161.1,70.6)"><circle r="7.5"/><text y="4.2" text-anchor="middle">1</text></g>
+      <g class="rtStep" data-cw="x22855" transform="translate(255.3,283.9)"><circle r="7.5"/><text y="4.2" text-anchor="middle">1</text></g>
+      <g class="rtStep" data-cw="nt" transform="translate(131.4,92.9)"><circle r="7.5"/><text y="4.2" text-anchor="middle">2</text></g>
+      <g class="rtStep" data-cw="nw" transform="translate(126.7,153.3)"><circle r="7.5"/><text y="4.2" text-anchor="middle">2</text></g>
       </g>
       </g>
       <g class="chip" id="chip-2855-nt" data-site="2855" data-dir="nt" data-state="none" aria-hidden="true" transform="translate(77.5,54.0)"><rect class="chipBg" x="-56" y="-15" width="112" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">⑤ —</text><rect class="hit" x="-58" y="-25" width="116" height="50"/></g>
@@ -1516,6 +1534,8 @@ body{
     greenSec: { st: 35, nt: 41, se: 30, nw: 30, x22855: 30 },
     crossM: { st: 38.5, se: 24.1, nt: 42.4, nw: 22.7, x22855: 37.2 },
     minGreen: 3,   // 초록이 이보다 적게 남았으면 건너지 않고 다음 초록을 기다림
+    /* 지도에서 강조할 횡단보도 2곳(순서대로). x22855는 2855 지도의 ① ghost(data-cw="x22855") */
+    crossDirs: { A: ['st', 'nw'], B: ['se', 'nt'], C: ['x22855', 'nw'] },
     /* steps: w=도보(m), c=횡단(a=횡단보도 앞까지 도보, m=횡단+건너편 도보, 횡단 길이는 crossM).
        거리는 OSM 횡단보도 way 실측 길이 + 출구·횡단보도 끝점 사이 거리. (출구 좌표는 T-Data/지도 출구 위치)
        A(②→③): 집 42.9 → 4번 185.1 → 3번 → 남동(st ② 38.5) 55.4 → 남서(nw ③ 22.7) 28.3 = 311.7m
@@ -1530,6 +1550,10 @@ body{
            steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 48.4 }, { k: 'c', g: 'x22855', m: 37.2, a: 0, nm: '①' }, { k: 'w', m: 109.6 }, { k: 'c', g: 'nw', m: 28.3, a: 0, nm: '③' } ] }
     }
   };
+
+  function routeCrossDirs(id) {
+    return (id && ROUTE.crossDirs[id]) ? ROUTE.crossDirs[id] : [];
+  }
 
   function fmtDur(sec) {
     var s = Math.max(0, Math.round(sec));
@@ -1826,6 +1850,22 @@ body{
     for (var q = 0; q < paths.length; q++) {
       var on = paths[q].getAttribute('data-route') === hi;
       if (paths[q].classList.contains('on') !== on) paths[q].classList.toggle('on', on);
+    }
+    /* 지도에서 지금 경로가 건너는 횡단보도 2곳을 강조하고 나머지는 차분하게 (A ②→③ · B ④→⑤ · C ①→③) */
+    var hiCw = routeCrossDirs(hi);
+    var cwAll = document.querySelectorAll('#dia-2855 .cw[data-dir], #dia-2855 .cwGhost[data-cw]');
+    for (var q1 = 0; q1 < cwAll.length; q1++) {
+      var cwG = cwAll[q1];
+      var cwKey = cwG.getAttribute('data-dir') || cwG.getAttribute('data-cw');
+      var isHi = hiCw.indexOf(cwKey) >= 0;
+      var isDim = !isHi && hiCw.length > 0;
+      if (cwG.classList.contains('rtHi') !== isHi) cwG.classList.toggle('rtHi', isHi);
+      if (cwG.classList.contains('rtDim') !== isDim) cwG.classList.toggle('rtDim', isDim);
+    }
+    var steps = document.querySelectorAll('#dia-2855 .rtStep');
+    for (var q2 = 0; q2 < steps.length; q2++) {
+      var sOn = hiCw.indexOf(steps[q2].getAttribute('data-cw')) >= 0;
+      if (steps[q2].classList.contains('on') !== sOn) steps[q2].classList.toggle('on', sOn);
     }
   }
 
