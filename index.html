@@ -488,7 +488,7 @@ body{
     <ol class="rlist" id="routeList"></ol>
     <p class="rtTip" id="routeTip" hidden></p>
     <p class="routeFoot routeLegend">번호 ① 4·5번 출구 · ② 남동(3↔6번) · ③ 남서(6↔9번)<br>④ 북동(3↔1·2번) · ⑤ 북서(1·2↔9·10번) · ⑥ 7·8번 출구(실측 대기)</p>
-    <p class="routeFoot">보행 1.3m/s · 거리는 OSM 횡단보도 기준 · 2번 사거리 실측 주기(약 170초) 기준 추정치예요. ① 4·5번 출구는 T-Data가 지연되면 실측(12/31 16:19, 주기 180초) 추정치로 계산해요. 시간대에 따라 주기가 달라질 수 있어요.</p>
+    <p class="routeFoot">보행 1.3m/s · 거리는 OSM 횡단보도 기준 · 2번 사거리 실측 주기(약 170초) 기준 추정치예요. ① 4·5번 출구는 T-Data가 지연되면 실측(12/31 17:24, 주기 180초) 추정치로 계산해요. 16:19·17:24 두 번 실측 모두 주기 180초·총 초록 38초였지만, 시간대에 따라 약 65초 위상 차이가 있을 수 있어요.</p>
   </section>
 
   <div class="layout">
@@ -1126,15 +1126,16 @@ body{
 
   /* ==== EST 22855 START (pure logic — unit-tested by work/yaksu-check/est_test.py) ==== */
   /* ① 4·5번 출구(22855) 실측 추정.
-     실측(2026-12-31 KST, 초록 켜짐 16:19:48 · 깜빡임 시작 16:20:00 · 빨강 16:20:26):
-       주기 180초 = 고정 초록 0~12초 → 깜빡임(주의) 12~38초 → 정지 38~180초(142초).
+     실측(2026-12-31 KST, 초록 켜짐 17:24:43 · 깜빡임 시작 17:24:56 · 빨강 17:25:21):
+       주기 180초 = 고정 초록 0~13초 → 깜빡임(주의) 13~38초 → 정지 38~180초(142초).
+     16:19:48 실측(고정 12·깜빡임 26·주기 180)과 주기·총 초록은 같으나 약 65초 위상 차이(시간대 전환 가능성) — 최신 실측을 기준으로 쓴다.
      T-Data 22855가 실시간이 아니면 (now - anchor) mod 180으로 현재 상태를 계산한다. */
   var EST_22855 = {
-    anchorMs: Date.UTC(2026, 11, 31, 7, 19, 48),   /* 2026-12-31T16:19:48+09:00 */
-    anchorLabel: '12/31 16:19',
+    anchorMs: Date.UTC(2026, 11, 31, 8, 24, 43),   /* 2026-12-31T17:24:43+09:00 */
+    anchorLabel: '12/31 17:24',
     cycleSec: 180,
-    fixedGreenSec: 12,
-    greenSec: 38,        /* 고정 초록 12 + 깜빡임 26 */
+    fixedGreenSec: 13,
+    greenSec: 38,        /* 고정 초록 13 + 깜빡임 25 */
     redSec: 142
   };
 
@@ -1192,7 +1193,8 @@ body{
       var eh = '<strong>실측 추정으로 보여 드려요</strong>' + why +
         '직접 잰 값(' + EST_22855.anchorLabel + ' 기준)으로 계산해요 — 고정 초록 ' + EST_22855.fixedGreenSec +
         '초 · 깜빡임 ' + (EST_22855.greenSec - EST_22855.fixedGreenSec) + '초 · 정지 ' + EST_22855.redSec +
-        '초(주기 ' + EST_22855.cycleSec + '초). 출퇴근·평시·심야 등 시간대에 따라 실제 주기와 조금 다를 수 있어요. 실제 신호등을 꼭 확인하세요.';
+        '초(주기 ' + EST_22855.cycleSec + '초). 16:19·17:24 두 번 실측 모두 주기 180초·총 초록 38초였고, ' +
+        '시간대에 따라 약 65초 위상 차이가 있을 수 있어요. 실제 신호등을 꼭 확인하세요.';
       if (eh !== lastNoticeHtml) { notice.innerHTML = eh; lastNoticeHtml = eh; }
       notice.hidden = false;
       return;
@@ -1348,7 +1350,7 @@ body{
       if (r.el.classList.contains('sel') !== isSel) r.el.classList.toggle('sel', isSel);
       r.el.setAttribute('aria-pressed', isSel ? 'true' : 'false');
 
-      /* 실측 추정은 깜빡임(주의) 구간만 번쩍인다 (고정 초록 12초에는 깜빡이지 않음) */
+      /* 실측 추정은 깜빡임(주의) 구간만 번쩍인다 (고정 초록 13초에는 깜빡이지 않음) */
       var blink = est ? (phase === 'caution')
         : ((!v || !v.stale) && dv.secs != null &&
           ((phase === 'green' && dv.secs <= 5) || phase === 'caution'));
