@@ -78,6 +78,9 @@
   --chip-caution:#FFB020;
   --chip-caution-fg:#231400;
   --chip-none:#5D6775;
+  --cwnum-bg:#1B1D21;
+  --cwnum-fg:#FFFFFF;
+  --cwnum-edge:#FFFFFF;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -141,6 +144,9 @@
     --chip-caution:#FFB020;
     --chip-caution-fg:#231400;
     --chip-none:#5F6978;
+    --cwnum-bg:#F2F5FA;
+    --cwnum-fg:#101114;
+    --cwnum-edge:#12151A;
   }
 }
 *{box-sizing:border-box}
@@ -250,6 +256,11 @@ body{
 .cwGhost .stripes{fill:var(--cw-stripe);opacity:.75}
 .cwGhost .halo{display:none}
 .cwGhost .hit{fill:none}
+.cwGhost6 .band{stroke-dasharray:3.2 2.2;stroke-width:1.5}
+.cwGhost6 .stripes{opacity:.55}
+.cwnum{pointer-events:none}
+.cwnum circle{fill:var(--cwnum-bg);stroke:var(--cwnum-edge);stroke-width:1.8}
+.cwnum text{fill:var(--cwnum-fg);font-size:12.5px;font-weight:800;font-family:Pretendard, system-ui, sans-serif}
 .cw{cursor:pointer;outline:none}
 .cw .halo{fill:none;stroke:var(--cw-halo);stroke-width:0}
 .cw.sel .halo{stroke-width:2.5}
@@ -472,6 +483,7 @@ body{
     <p class="routeLead" id="routeLead">2번 사거리 신호를 불러오는 중…</p>
     <ol class="rlist" id="routeList"></ol>
     <p class="rtTip" id="routeTip" hidden></p>
+    <p class="routeFoot routeLegend">번호 ① 4·5번 출구 · ② 남동(3↔6번) · ③ 남서(6↔9번)<br>④ 북동(3↔1·2번) · ⑤ 북서(1·2↔9·10번) · ⑥ 7·8번 출구(실측 대기)</p>
     <p class="routeFoot">보행 1.3m/s · 거리는 OSM 횡단보도 기준 · 2번 사거리 실측 주기(약 170초) 기준 추정치예요. 시간대에 따라 주기가 달라질 수 있어요.</p>
   </section>
 
@@ -523,9 +535,7 @@ body{
       <rect class="bldg" x="254.4" y="142.7" width="20.7" height="10.3" rx="1.6" transform="rotate(25.3 264.7 147.8)"/>
       <rect class="bldg" x="315.8" y="139.4" width="13.3" height="12.2" rx="1.6" transform="rotate(-62.9 322.4 145.5)"/>
       <rect class="bldg" x="0.1" y="159.3" width="16.2" height="14.9" rx="1.6" transform="rotate(0.0 8.2 166.8)"/>
-      <rect class="bldg" x="221.7" y="161.2" width="19.2" height="16.0" rx="1.6" transform="rotate(25.3 231.3 169.2)"/>
       <rect class="bldg" x="320.1" y="156.6" width="17.2" height="14.2" rx="1.6" transform="rotate(24.0 328.7 163.6)"/>
-      <rect class="bldg" x="40.7" y="179.5" width="12.6" height="15.7" rx="1.6" transform="rotate(-58.6 47.0 187.4)"/>
       <rect class="bldg" x="238.1" y="178.8" width="19.5" height="11.7" rx="1.6" transform="rotate(25.3 247.9 184.6)"/>
       <rect class="bldg" x="23.2" y="202.5" width="18.6" height="13.8" rx="1.6" transform="rotate(-58.6 32.6 209.4)"/>
       <rect class="bldg" x="49.2" y="202.3" width="18.3" height="11.8" rx="1.6" transform="rotate(-66.1 58.3 208.2)"/>
@@ -558,12 +568,10 @@ body{
       <rect class="bldg" x="5.4" y="298.7" width="20.9" height="15.5" rx="1.6" transform="rotate(-66.1 15.9 306.5)"/>
       <rect class="bldg" x="88.8" y="299.0" width="14.0" height="12.3" rx="1.6" transform="rotate(26.9 95.7 305.2)"/>
       <rect class="bldg" x="155.3" y="297.2" width="19.0" height="13.6" rx="1.6" transform="rotate(26.8 164.8 304.0)"/>
-      <rect class="bldg" x="187.1" y="295.1" width="16.9" height="16.4" rx="1.6" transform="rotate(-64.6 195.6 303.3)"/>
       <rect class="bldg" x="286.4" y="295.5" width="17.5" height="16.1" rx="1.6" transform="rotate(56.7 295.1 303.5)"/>
       <rect class="bldg" x="314.4" y="301.2" width="12.9" height="10.1" rx="1.6" transform="rotate(56.9 320.9 306.3)"/>
       <rect class="bldg" x="74.7" y="321.4" width="12.6" height="12.5" rx="1.6" transform="rotate(-66.1 81.0 327.6)"/>
       <rect class="bldg" x="97.0" y="321.9" width="15.4" height="11.3" rx="1.6" transform="rotate(-59.8 104.7 327.5)"/>
-      <rect class="bldg" x="58.7" y="343.0" width="12.0" height="11.1" rx="1.6" transform="rotate(-48.6 64.7 348.5)"/>
       <rect class="bldg" x="84.9" y="336.6" width="13.9" height="13.7" rx="1.6" transform="rotate(-50.6 91.9 343.5)"/>
       <rect class="bldg" x="55.7" y="380.5" width="16.7" height="16.4" rx="1.6" transform="rotate(-58.4 64.0 388.7)"/>
       <rect class="bldg" x="235.5" y="380.2" width="12.0" height="11.1" rx="1.6" transform="rotate(25.2 241.5 385.7)"/>
@@ -662,15 +670,16 @@ body{
         <path data-route="C" d="M338.6,387.7 L315.2,330.1 L255.3,283.9 L236.0,292.0 L225.0,278.0 L218.0,271.0 L156.0,182.0 L134.1,185.1 L126.7,153.3 L106.8,138.3"/>
       </g>
       <g class="cwGhost" data-state="none" transform="translate(255.3,283.9) rotate(-30.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
-      <text class="ghostLabel" x="236" y="316" text-anchor="middle">1번 교차로</text>
-      <line class="leader" data-site="2855" data-dir="nt" x1="103.5" y1="69.0" x2="120.8" y2="83.8"/>
-      <line class="leader" data-site="2855" data-dir="se" x1="180.5" y1="60.0" x2="173.4" y2="63.9"/>
+      <text class="ghostLabel" x="221" y="316" text-anchor="start">1번 교차로</text>
+      <g class="cwGhost cwGhost6" data-state="none" transform="translate(45.0,332.1) rotate(42.9)"><rect class="band" x="-11.0" y="-7.0" width="22.0" height="14.0" rx="5"/><path class="stripes" d="M-6.8,-3.6 h2.6 v7.2 h-2.6 z M-1.6,-3.6 h2.6 v7.2 h-2.6 z M3.6,-3.6 h2.6 v7.2 h-2.6 z"/></g>
+      <line class="leader" data-site="2855" data-dir="nt" x1="98.3" y1="69.0" x2="120.0" y2="84.7"/>
+      <line class="leader" data-site="2855" data-dir="se" x1="184.5" y1="60.0" x2="173.8" y2="64.8"/>
       
-      <line class="leader" data-site="2855" data-dir="st" x1="180.1" y1="160.0" x2="174.6" y2="154.4"/>
-      <g class="cw" id="cw-2855-nt" data-site="2855" data-dir="nt" data-state="none" tabindex="0" role="button" aria-label="북서 횡단보도" transform="translate(131.4,92.9) rotate(-59.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
-      <g class="cw" id="cw-2855-se" data-site="2855" data-dir="se" data-state="none" tabindex="0" role="button" aria-label="북동 횡단보도" transform="translate(161.1,70.6) rotate(26.6)"><rect class="halo" x="-15.5" y="-11.5" width="31.0" height="23.0" rx="7"/><rect class="band" x="-12.0" y="-8.0" width="24.0" height="16.0" rx="5"/><path class="stripes" d="M-6.8,-4.6 h2.6 v9.2 h-2.6 z M-1.6,-4.6 h2.6 v9.2 h-2.6 z M3.6,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-16.0" y="-22.0" width="32.0" height="44.0"/></g>
-      <g class="cw" id="cw-2855-nw" data-site="2855" data-dir="nw" data-state="none" tabindex="0" role="button" aria-label="남서 횡단보도" transform="translate(126.7,153.3) rotate(31.2)"><rect class="halo" x="-13.5" y="-11.0" width="27.0" height="22.0" rx="7"/><rect class="band" x="-10.0" y="-7.5" width="20.0" height="15.0" rx="5"/><path class="stripes" d="M-6.8,-4.1 h2.6 v8.2 h-2.6 z M-1.6,-4.1 h2.6 v8.2 h-2.6 z M3.6,-4.1 h2.6 v8.2 h-2.6 z"/><rect class="hit" x="-14.0" y="-21.5" width="28.0" height="43.0"/></g>
-      <g class="cw" id="cw-2855-st" data-site="2855" data-dir="st" data-state="none" tabindex="0" role="button" aria-label="남동 횡단보도" transform="translate(164.7,144.5) rotate(-45.8)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
+      <line class="leader" data-site="2855" data-dir="st" x1="185.0" y1="160.5" x2="175.7" y2="153.2"/>
+      <g class="cw" id="cw-2855-nt" data-site="2855" data-dir="nt" data-state="none" tabindex="0" role="button" aria-label="⑤ 북서 횡단보도" transform="translate(131.4,92.9) rotate(-59.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
+      <g class="cw" id="cw-2855-se" data-site="2855" data-dir="se" data-state="none" tabindex="0" role="button" aria-label="④ 북동 횡단보도" transform="translate(161.1,70.6) rotate(26.6)"><rect class="halo" x="-15.5" y="-11.5" width="31.0" height="23.0" rx="7"/><rect class="band" x="-12.0" y="-8.0" width="24.0" height="16.0" rx="5"/><path class="stripes" d="M-6.8,-4.6 h2.6 v9.2 h-2.6 z M-1.6,-4.6 h2.6 v9.2 h-2.6 z M3.6,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-16.0" y="-22.0" width="32.0" height="44.0"/></g>
+      <g class="cw" id="cw-2855-nw" data-site="2855" data-dir="nw" data-state="none" tabindex="0" role="button" aria-label="③ 남서 횡단보도" transform="translate(126.7,153.3) rotate(31.2)"><rect class="halo" x="-13.5" y="-11.0" width="27.0" height="22.0" rx="7"/><rect class="band" x="-10.0" y="-7.5" width="20.0" height="15.0" rx="5"/><path class="stripes" d="M-6.8,-4.1 h2.6 v8.2 h-2.6 z M-1.6,-4.1 h2.6 v8.2 h-2.6 z M3.6,-4.1 h2.6 v8.2 h-2.6 z"/><rect class="hit" x="-14.0" y="-21.5" width="28.0" height="43.0"/></g>
+      <g class="cw" id="cw-2855-st" data-site="2855" data-dir="st" data-state="none" tabindex="0" role="button" aria-label="② 남동 횡단보도" transform="translate(164.7,144.5) rotate(-45.8)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <g class="exits">
       <g class="exit" transform="translate(115.7,24.0)"><rect class="exitRing" x="-13.0" y="-13" width="26" height="26" rx="9"/><rect class="exitBg" x="-11.0" y="-11" width="22" height="22" rx="7"/><text x="0" y="4.4" text-anchor="middle">1</text></g>
       <g class="exit" transform="translate(146.9,43.5)"><rect class="exitRing" x="-13.0" y="-13" width="26" height="26" rx="9"/><rect class="exitBg" x="-11.0" y="-11" width="22" height="22" rx="7"/><text x="0" y="4.4" text-anchor="middle">2</text></g>
@@ -694,11 +703,15 @@ body{
       </g>
       </g>
       <g class="compass" transform="translate(335,27)"><circle class="compassBg" r="15"/><text class="compassN" x="0" y="-3.4" text-anchor="middle">N</text><path class="compassArrow" d="M0,0.5 L5.2,11.5 L0,8.4 L-5.2,11.5 Z"/></g>
+      <g class="cwnumLayer">
+      <g class="cwnum" aria-hidden="true" transform="translate(209.0,312.4)"><circle r="9.0"/><text y="4.3" text-anchor="middle">1</text></g>
+      <g class="cwnum" aria-hidden="true" transform="translate(55.0,317.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">6</text></g>
       </g>
-      <g class="chip" id="chip-2855-nt" data-site="2855" data-dir="nt" data-state="none" aria-hidden="true" transform="translate(86,54)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
-      <g class="chip" id="chip-2855-se" data-site="2855" data-dir="se" data-state="none" aria-hidden="true" transform="translate(208,45)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
-      <g class="chip" id="chip-2855-nw" data-site="2855" data-dir="nw" data-state="none" aria-hidden="true" transform="translate(73,173)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
-      <g class="chip" id="chip-2855-st" data-site="2855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(195,175)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
+      </g>
+      <g class="chip" id="chip-2855-nt" data-site="2855" data-dir="nt" data-state="none" aria-hidden="true" transform="translate(77.5,54.0)"><rect class="chipBg" x="-56" y="-15" width="112" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">⑤ —</text><rect class="hit" x="-58" y="-25" width="116" height="50"/></g>
+      <g class="chip" id="chip-2855-se" data-site="2855" data-dir="se" data-state="none" aria-hidden="true" transform="translate(217.5,45.0)"><rect class="chipBg" x="-56" y="-15" width="112" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">④ —</text><rect class="hit" x="-58" y="-25" width="116" height="50"/></g>
+      <g class="chip" id="chip-2855-nw" data-site="2855" data-dir="nw" data-state="none" aria-hidden="true" transform="translate(66.0,170.5)"><rect class="chipBg" x="-56" y="-15" width="112" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">③ —</text><rect class="hit" x="-58" y="-25" width="116" height="50"/></g>
+      <g class="chip" id="chip-2855-st" data-site="2855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(204.0,175.5)"><rect class="chipBg" x="-56" y="-15" width="112" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">② —</text><rect class="hit" x="-58" y="-25" width="116" height="50"/></g>
       </svg>
       <svg id="dia-22855" class="diagram is-hidden" viewBox="0 0 360 420" role="img" aria-label="약수역 1~10번 출구와 우리 집, 횡단보도 약도">
       <defs><clipPath id="mapClip-22855"><rect x="0" y="0" width="360" height="420" rx="14"/></clipPath></defs>
@@ -746,9 +759,7 @@ body{
       <rect class="bldg" x="254.4" y="142.7" width="20.7" height="10.3" rx="1.6" transform="rotate(25.3 264.7 147.8)"/>
       <rect class="bldg" x="315.8" y="139.4" width="13.3" height="12.2" rx="1.6" transform="rotate(-62.9 322.4 145.5)"/>
       <rect class="bldg" x="0.1" y="159.3" width="16.2" height="14.9" rx="1.6" transform="rotate(0.0 8.2 166.8)"/>
-      <rect class="bldg" x="221.7" y="161.2" width="19.2" height="16.0" rx="1.6" transform="rotate(25.3 231.3 169.2)"/>
       <rect class="bldg" x="320.1" y="156.6" width="17.2" height="14.2" rx="1.6" transform="rotate(24.0 328.7 163.6)"/>
-      <rect class="bldg" x="40.7" y="179.5" width="12.6" height="15.7" rx="1.6" transform="rotate(-58.6 47.0 187.4)"/>
       <rect class="bldg" x="238.1" y="178.8" width="19.5" height="11.7" rx="1.6" transform="rotate(25.3 247.9 184.6)"/>
       <rect class="bldg" x="23.2" y="202.5" width="18.6" height="13.8" rx="1.6" transform="rotate(-58.6 32.6 209.4)"/>
       <rect class="bldg" x="49.2" y="202.3" width="18.3" height="11.8" rx="1.6" transform="rotate(-66.1 58.3 208.2)"/>
@@ -781,12 +792,10 @@ body{
       <rect class="bldg" x="5.4" y="298.7" width="20.9" height="15.5" rx="1.6" transform="rotate(-66.1 15.9 306.5)"/>
       <rect class="bldg" x="88.8" y="299.0" width="14.0" height="12.3" rx="1.6" transform="rotate(26.9 95.7 305.2)"/>
       <rect class="bldg" x="155.3" y="297.2" width="19.0" height="13.6" rx="1.6" transform="rotate(26.8 164.8 304.0)"/>
-      <rect class="bldg" x="187.1" y="295.1" width="16.9" height="16.4" rx="1.6" transform="rotate(-64.6 195.6 303.3)"/>
       <rect class="bldg" x="286.4" y="295.5" width="17.5" height="16.1" rx="1.6" transform="rotate(56.7 295.1 303.5)"/>
       <rect class="bldg" x="314.4" y="301.2" width="12.9" height="10.1" rx="1.6" transform="rotate(56.9 320.9 306.3)"/>
       <rect class="bldg" x="74.7" y="321.4" width="12.6" height="12.5" rx="1.6" transform="rotate(-66.1 81.0 327.6)"/>
       <rect class="bldg" x="97.0" y="321.9" width="15.4" height="11.3" rx="1.6" transform="rotate(-59.8 104.7 327.5)"/>
-      <rect class="bldg" x="58.7" y="343.0" width="12.0" height="11.1" rx="1.6" transform="rotate(-48.6 64.7 348.5)"/>
       <rect class="bldg" x="84.9" y="336.6" width="13.9" height="13.7" rx="1.6" transform="rotate(-50.6 91.9 343.5)"/>
       <rect class="bldg" x="55.7" y="380.5" width="16.7" height="16.4" rx="1.6" transform="rotate(-58.4 64.0 388.7)"/>
       <rect class="bldg" x="235.5" y="380.2" width="12.0" height="11.1" rx="1.6" transform="rotate(25.2 241.5 385.7)"/>
@@ -884,8 +893,9 @@ body{
       <g class="cwGhost" data-state="none" transform="translate(126.7,153.3) rotate(31.2)"><rect class="halo" x="-13.5" y="-11.0" width="27.0" height="22.0" rx="7"/><rect class="band" x="-10.0" y="-7.5" width="20.0" height="15.0" rx="5"/><path class="stripes" d="M-6.8,-4.1 h2.6 v8.2 h-2.6 z M-1.6,-4.1 h2.6 v8.2 h-2.6 z M3.6,-4.1 h2.6 v8.2 h-2.6 z"/><rect class="hit" x="-14.0" y="-21.5" width="28.0" height="43.0"/></g>
       <g class="cwGhost" data-state="none" transform="translate(164.7,144.5) rotate(-45.8)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <text class="ghostLabel" x="136" y="123" text-anchor="middle">2번 교차로</text>
+      <g class="cwGhost cwGhost6" data-state="none" transform="translate(45.0,332.1) rotate(42.9)"><rect class="band" x="-11.0" y="-7.0" width="22.0" height="14.0" rx="5"/><path class="stripes" d="M-6.8,-3.6 h2.6 v7.2 h-2.6 z M-1.6,-3.6 h2.6 v7.2 h-2.6 z M3.6,-3.6 h2.6 v7.2 h-2.6 z"/></g>
       
-      <g class="cw" id="cw-22855" data-site="22855" data-dir="st" data-state="none" tabindex="0" role="button" aria-label="4·5번 출구 횡단보도" transform="translate(255.3,283.9) rotate(-30.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
+      <g class="cw" id="cw-22855" data-site="22855" data-dir="st" data-state="none" tabindex="0" role="button" aria-label="① 4·5번 출구 횡단보도" transform="translate(255.3,283.9) rotate(-30.5)"><rect class="halo" x="-18.5" y="-11.5" width="37.0" height="23.0" rx="7"/><rect class="band" x="-15.0" y="-8.0" width="30.0" height="16.0" rx="5"/><path class="stripes" d="M-9.4,-4.6 h2.6 v9.2 h-2.6 z M-4.2,-4.6 h2.6 v9.2 h-2.6 z M1.0,-4.6 h2.6 v9.2 h-2.6 z M6.2,-4.6 h2.6 v9.2 h-2.6 z"/><rect class="hit" x="-19.0" y="-22.0" width="38.0" height="44.0"/></g>
       <g class="exits">
       <g class="exit" transform="translate(115.7,24.0)"><rect class="exitRing" x="-13.0" y="-13" width="26" height="26" rx="9"/><rect class="exitBg" x="-11.0" y="-11" width="22" height="22" rx="7"/><text x="0" y="4.4" text-anchor="middle">1</text></g>
       <g class="exit" transform="translate(146.9,43.5)"><rect class="exitRing" x="-13.0" y="-13" width="26" height="26" rx="9"/><rect class="exitBg" x="-11.0" y="-11" width="22" height="22" rx="7"/><text x="0" y="4.4" text-anchor="middle">2</text></g>
@@ -909,8 +919,16 @@ body{
       </g>
       </g>
       <g class="compass" transform="translate(335,27)"><circle class="compassBg" r="15"/><text class="compassN" x="0" y="-3.4" text-anchor="middle">N</text><path class="compassArrow" d="M0,0.5 L5.2,11.5 L0,8.4 L-5.2,11.5 Z"/></g>
+      <g class="cwnumLayer">
+      <g class="cwnum" aria-hidden="true" transform="translate(246.5,267.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">1</text></g>
+      <g class="cwnum" aria-hidden="true" transform="translate(178.0,157.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">2</text></g>
+      <g class="cwnum" aria-hidden="true" transform="translate(135.5,137.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">3</text></g>
+      <g class="cwnum" aria-hidden="true" transform="translate(170.5,54.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">4</text></g>
+      <g class="cwnum" aria-hidden="true" transform="translate(116.0,82.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">5</text></g>
+      <g class="cwnum" aria-hidden="true" transform="translate(55.0,317.5)"><circle r="9.0"/><text y="4.3" text-anchor="middle">6</text></g>
       </g>
-      <g class="chip" id="chip-22855" data-site="22855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(255,313)"><rect class="chipBg" x="-47" y="-15" width="94" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">—</text><rect class="hit" x="-49" y="-25" width="98" height="50"/></g>
+      </g>
+      <g class="chip" id="chip-22855" data-site="22855" data-dir="st" data-state="none" aria-hidden="true" transform="translate(247.0,313.5)"><rect class="chipBg" x="-56" y="-15" width="112" height="30" rx="15"/><text x="0" y="5.2" text-anchor="middle">① —</text><rect class="hit" x="-58" y="-25" width="116" height="50"/></g>
       </svg>
       <p class="mapHint">횡단보도를 누르면 큰 신호등이 바뀝니다</p>
     </section>
@@ -965,7 +983,7 @@ body{
   <footer class="foot">
     <p class="caution">참고용 데이터입니다. 실제 횡단보도 신호등을 반드시 확인하세요.</p>
     <p class="src">출처 서울특별시 T-Data · CC BY · 5초마다 자동 갱신</p>
-    <p class="note">횡단보도 방위(북서·북동·남동·남서)는 T-Data 방향 코드(nt·se·st·nw)를 도로 방향에 맞춰 붙인 추정 위치입니다.</p>
+    <p class="note">횡단보도 번호는 ① 4·5번 출구, ② 남동, ③ 남서, ④ 북동, ⑤ 북서, ⑥ 7·8번 출구(실측 대기)입니다. 횡단보도 방위(북서·북동·남동·남서)는 T-Data 방향 코드(nt·se·st·nw)를 도로 방향에 맞춰 붙인 추정 위치입니다.</p>
     <p class="note">지도 데이터 © OpenStreetMap contributors (ODbL)</p>
   </footer>
 </main>
@@ -978,26 +996,27 @@ body{
     '2855': {
       title: '약수역사거리 · 중앙 사거리',
       cards: [
-        { dir: 'nt', name: '북서 횡단보도', exits: '9·10번 ↔ 1·2번', cw: 'cw-2855-nt' },
-        { dir: 'se', name: '북동 횡단보도', exits: '1·2번 ↔ 3번', cw: 'cw-2855-se' },
-        { dir: 'st', name: '남동 횡단보도', exits: '3번 ↔ 6번', cw: 'cw-2855-st' },
-        { dir: 'nw', name: '남서 횡단보도', exits: '9번 ↔ 6번', cw: 'cw-2855-nw' }
+        { dir: 'st', num: '②', name: '남동 횡단보도', exits: '3번 ↔ 6번', cw: 'cw-2855-st' },
+        { dir: 'nw', num: '③', name: '남서 횡단보도', exits: '9번 ↔ 6번', cw: 'cw-2855-nw' },
+        { dir: 'se', num: '④', name: '북동 횡단보도', exits: '1·2번 ↔ 3번', cw: 'cw-2855-se' },
+        { dir: 'nt', num: '⑤', name: '북서 횡단보도', exits: '9·10번 ↔ 1·2번', cw: 'cw-2855-nt' }
       ],
       rawNote: 'T-Data는 교차로 중심에서 본 8방향 코드를 쓰고, 보행신호는 그 방향으로 진입한 차량이 직진할 때 오른쪽에 있는 횡단보도에 같은 코드를 붙입니다(T-Data 안내 기준). 약수역사거리는 두 도로가 비스듬히 만나 이렇게 옮겨 적었어요: nt→북서, se→북동, st→남동, nw→남서.'
     },
     '22855': {
       title: '약수역(연등) · 4·5번 출구',
       cards: [
-        { dir: 'st', name: '4·5번 출구', exits: '5번 ↔ 4번', cw: 'cw-22855' }
+        { dir: 'st', num: '①', name: '4·5번 출구 횡단보도', exits: '5번 ↔ 4번', cw: 'cw-22855' }
       ],
       rawNote: '4·5번 출구를 잇는 횡단보도가 어느 방향 코드인지 T-Data에 따로 표기가 없어, 동호로 남쪽에 놓인 이 횡단보도에 해당하는 st(남) 값으로 추정해 보여 줍니다. nt·se·nw는 교차로 안 다른 방향의 보행신호 값이에요.'
     }
   };
 
+  var CW_NUM = { '2855': { nt: '⑤', se: '④', st: '②', nw: '③' }, '22855': { st: '①' } };
   var DIR_CODE = { nt: '북 nt', st: '남 st', se: '남동 se', nw: '북서 nw' };
   var MAP_NAME = {
-    '2855': { nt: '북서 횡단보도', se: '북동 횡단보도', st: '남동 횡단보도', nw: '남서 횡단보도' },
-    '22855': { st: '4·5번 출구 (추정)' }
+    '2855': { nt: '⑤ 북서 횡단보도', se: '④ 북동 횡단보도', st: '② 남동 횡단보도', nw: '③ 남서 횡단보도' },
+    '22855': { st: '① 4·5번 출구 (추정)' }
   };
   var STAT_KO = {
     'permissive-Movement-Allowed': '보행 가능 (비보호)',
@@ -1024,7 +1043,7 @@ body{
   var STALE_AFTER = 60;
   var state = {
     site: '2855',
-    sel: { '2855': 'nt', '22855': 'st' },
+    sel: { '2855': 'st', '22855': 'st' },
     snaps: {},
     recvAt: {},
     ageBias: {},
@@ -1152,7 +1171,7 @@ body{
           '<span class="cwSecs"><span class="cwNum">—</span><span class="cwUnit">초</span></span>' +
           '<span class="cwWord">—</span>' +
         '</span>';
-      el.querySelector('.cwName').textContent = c.name;
+      el.querySelector('.cwName').textContent = c.num + ' ' + c.name;
       el.querySelector('.cwExits').textContent = c.exits + ' 출구';
       el.addEventListener('click', function () { selectDir(site, c.dir); });
 
@@ -1181,15 +1200,16 @@ body{
     renderCards();
   }
 
-  function chipText(phase, secs, hasView, pending) {
-    if (!hasView) return '대기';
-    if (pending) return '전환';
-    if (phase === 'stale') return '지연';
-    if (phase === 'green') return '초록 ' + secs + '초';
-    if (phase === 'red') return '정지 ' + secs + '초';
-    if (phase === 'caution') return '주의 ' + secs + '초';
-    if (phase === 'unknown') return '확인';
-    return '—';
+  function chipText(site, dir, phase, secs, hasView, pending) {
+    var num = (CW_NUM[site] && CW_NUM[site][dir]) ? CW_NUM[site][dir] + ' ' : '';
+    if (!hasView) return num + '대기';
+    if (pending) return num + '전환';
+    if (phase === 'stale') return num + '지연';
+    if (phase === 'green') return num + '초록 ' + secs + '초';
+    if (phase === 'red') return num + '정지 ' + secs + '초';
+    if (phase === 'caution') return num + '주의 ' + secs + '초';
+    if (phase === 'unknown') return num + '확인';
+    return num + '—';
   }
 
   function phaseWord(phase) {
@@ -1258,7 +1278,7 @@ body{
       if (chipEl) {
         if (chipEl.dataset.state !== phase) chipEl.dataset.state = phase;
         if (chipEl.classList.contains('sel') !== isSel) chipEl.classList.toggle('sel', isSel);
-        setText(r.chipTxt, chipText(dv.phase, dv.secs, !!v, pending));
+        setText(r.chipTxt, chipText(site, r.dir, dv.phase, dv.secs, !!v, pending));
         if (blink !== chipEl.classList.contains('blink')) chipEl.classList.toggle('blink', !!blink);
       }
 
@@ -1334,7 +1354,7 @@ body{
       word = '신호 정보 없음';
     }
 
-    setText($('heroName'), c.name);
+    setText($('heroName'), c.num + ' ' + c.name);
     setText($('heroExits'), c.exits + ' 출구');
     setText($('heroWord'), word);
     fitHeroDigits($('heroDigits'), digits);
@@ -1382,16 +1402,16 @@ body{
     minGreen: 3,   // 초록이 이보다 적게 남았으면 건너지 않고 다음 초록을 기다림
     /* steps: w=도보(m), c=횡단(a=횡단보도 앞까지 도보, m=횡단+건너편 도보, 횡단 길이는 crossM).
        거리는 OSM 횡단보도 way 실측 길이 + 출구·횡단보도 끝점 사이 거리. (출구 좌표는 T-Data/지도 출구 위치)
-       A: 집 42.9 → 4번 185.1 → 3번 → 남동(st 38.5) 55.4 → 남서(nw 22.7) 28.3 = 311.7m
-       B: 집 42.9 → 4번 185.1 → 3번 → 북동(se 24.1) 40.9 → 북서(nt 42.4) 59.5 = 328.4m
-       C: 집 42.9 → 4번 48.4 → 1번 교차로(x22855 37.2) → 5번 쪽 109.6 → 남서(nw 22.7) 28.3 = 266.4m */
+       A(②→③): 집 42.9 → 4번 185.1 → 3번 → 남동(st ② 38.5) 55.4 → 남서(nw ③ 22.7) 28.3 = 311.7m
+       B(④→⑤): 집 42.9 → 4번 185.1 → 3번 → 북동(se ④ 24.1) 40.9 → 북서(nt ⑤ 42.4) 59.5 = 328.4m
+       C(①→③): 집 42.9 → 4번 48.4 → ① 1번 교차로(x22855 37.2) → 5번 쪽 109.6 → 남서(nw ③ 22.7) 28.3 = 266.4m */
     defs: {
-      A: { short: '아래쪽', path: '3→6→9', full: '아래쪽(3→6→9)',
-           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 185.1 }, { k: 'c', g: 'st', m: 55.4, a: 16.9, nm: '남동' }, { k: 'c', g: 'nw', m: 28.3, a: 0, nm: '남서' } ] },
-      B: { short: '위쪽', path: '3→1·2→9', full: '위쪽(3→1·2→9)',
-           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 185.1 }, { k: 'c', g: 'se', m: 40.9, a: 16.8, nm: '북동' }, { k: 'c', g: 'nt', m: 59.5, a: 0, nm: '북서' } ] },
-      C: { short: '4→5번 먼저', path: '4·5→6→9', full: '4→5번 먼저(4·5→6→9)',
-           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 48.4 }, { k: 'c', g: 'x22855', m: 37.2, a: 0, nm: '1번' }, { k: 'w', m: 109.6 }, { k: 'c', g: 'nw', m: 28.3, a: 0, nm: '남서' } ] }
+      A: { short: '아래쪽', path: '②→③', full: '아래쪽(②→③)',
+           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 185.1 }, { k: 'c', g: 'st', m: 55.4, a: 16.9, nm: '②' }, { k: 'c', g: 'nw', m: 28.3, a: 0, nm: '③' } ] },
+      B: { short: '위쪽', path: '④→⑤', full: '위쪽(④→⑤)',
+           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 185.1 }, { k: 'c', g: 'se', m: 40.9, a: 16.8, nm: '④' }, { k: 'c', g: 'nt', m: 59.5, a: 0, nm: '⑤' } ] },
+      C: { short: '4·5번 먼저', path: '①→③', full: '4·5번 먼저(①→③)',
+           steps: [ { k: 'w', m: 42.9 }, { k: 'w', m: 48.4 }, { k: 'c', g: 'x22855', m: 37.2, a: 0, nm: '①' }, { k: 'w', m: 109.6 }, { k: 'c', g: 'nw', m: 28.3, a: 0, nm: '③' } ] }
     }
   };
 
@@ -1517,7 +1537,7 @@ body{
         out.rows.push({
           id: id, name: defs[id].short + ' ' + defs[id].path,
           timeTxt: '도보 ' + fmtDur(d0 / ROUTE.speed), walkTxt: '',
-          sub: (id === 'C' ? '1번 신호 실측 대기 · ' : '') + Math.round(d0) + 'm' + (id === 'C' ? ' (가장 짧음)' : ''),
+          sub: (id === 'C' ? '① 실측 대기 · ' : '') + Math.round(d0) + 'm' + (id === 'C' ? ' (가장 짧음)' : ''),
           na: true, top: false
         });
       }
@@ -1564,7 +1584,7 @@ body{
       out.rows.push({
         id: 'C', name: defs.C.short + ' ' + defs.C.path,
         timeTxt: '도보 ' + fmtDur(cd / ROUTE.speed), walkTxt: '',
-        sub: '1번 신호 실측 대기 · ' + Math.round(cd) + 'm (가장 짧음)',
+        sub: '① 실측 대기 · ' + Math.round(cd) + 'm (가장 짧음)',
         na: true, top: false
       });
       if (ranked.length) {
@@ -1576,11 +1596,11 @@ body{
           if (rc.total <= bestT) maxW = w;
         }
         if (c0 !== null && maxW < 0) {
-          out.tip = '💡 1번 신호를 바로 건너도(대기 0초) 지금은 ' + ranked[0].short + '이 ' + Math.round(c0 - bestT) + '초 빨라요.';
+          out.tip = '💡 ① 신호를 바로 건너도(대기 0초) 지금은 ' + ranked[0].short + ' 경로(' + defs[ranked[0].id].path + ')가 ' + Math.round(c0 - bestT) + '초 빨라요.';
         } else if (maxW >= 120) {
-          out.tip = '💡 1번 신호를 120초까지 기다려도 4→5번 먼저가 1등이에요.';
+          out.tip = '💡 ① 신호를 120초까지 기다려도 4·5번 먼저(①→③)가 1등이에요.';
         } else if (maxW >= 0) {
-          out.tip = '💡 1번 신호 대기가 약 ' + (Math.floor(maxW / 5) * 5) + '초 이하라면 4→5번 먼저가 1등이에요.';
+          out.tip = '💡 ① 신호 대기가 약 ' + (Math.floor(maxW / 5) * 5) + '초 이하라면 4·5번 먼저(①→③)가 1등이에요.';
         }
       }
     }
