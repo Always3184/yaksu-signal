@@ -425,9 +425,12 @@ body{
 .rtBadge{flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--go-fg);color:var(--card);font-size:11px;font-weight:800;white-space:nowrap}
 .rtName{min-width:0;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rtSub{font-size:12px;color:var(--quiet);line-height:1.35}
-.rtTime{flex:0 0 auto;text-align:right;font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.15}
+.rtRight{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.rtTime{text-align:right;font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.15}
 .rt.top .rtTime{color:var(--go-fg)}
 .rtTime.na{font-size:13px;color:var(--quiet);font-weight:700}
+.rtWalk{font-size:11px;font-weight:700;color:var(--quiet);white-space:nowrap;line-height:1.2}
+.rtWalk:empty{display:none}
 .rtTip{margin:0;font-size:12.5px;font-weight:700;line-height:1.4}
 .routeFoot{margin:0;font-size:11.5px;color:var(--quiet);line-height:1.45}
 .routeHi path{fill:none;stroke:var(--map-hi);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .18s;pointer-events:none}
@@ -1475,14 +1478,13 @@ body{
     return { total: t, walk: walk };
   }
 
-  function routeSub(sim, dist) {
+  function routeSub(sim) {
     var parts = [];
     for (var i = 0; i < sim.marks.length; i++) {
       var mk = sim.marks[i];
       if (mk.pass) parts.push(mk.nm + ' 도착 시 초록');
-      else parts.push(mk.nm + ' 약 ' + Math.max(1, Math.round(mk.wait)) + '초 대기');
+      else parts.push(mk.nm + ' ' + Math.max(1, Math.round(mk.wait)) + '초 대기');
     }
-    parts.push('도보 ' + fmtDur(sim.walk) + ' · ' + Math.round(dist) + 'm');
     return parts.join(' · ');
   }
 
@@ -1507,7 +1509,7 @@ body{
         var d0 = routeDist(stepsOf(id));
         out.rows.push({
           id: id, name: defs[id].short + ' ' + defs[id].path,
-          timeTxt: '도보 ' + fmtDur(d0 / ROUTE.speed),
+          timeTxt: '도보 ' + fmtDur(d0 / ROUTE.speed), walkTxt: '',
           sub: (id === 'C' ? '1번 신호 실측 대기 · ' : '') + Math.round(d0) + 'm' + (id === 'C' ? ' (가장 짧음)' : ''),
           na: true, top: false
         });
@@ -1542,7 +1544,8 @@ body{
       ranked.push({
         id: id, name: defs[id].short + ' ' + defs[id].path, full: defs[id].full,
         total: sim.total, timeTxt: fmtDur(sim.total),
-        sub: routeSub(sim, routeDist(st)), na: false, top: false
+        walkTxt: '도보 ' + fmtDur(sim.walk) + ' · ' + Math.round(routeDist(st)) + 'm',
+        sub: routeSub(sim), na: false, top: false
       });
     }
     ranked.sort(function (a, b) { return a.total - b.total; });
@@ -1553,7 +1556,7 @@ body{
       var cd = routeDist(defs.C.steps);
       out.rows.push({
         id: 'C', name: defs.C.short + ' ' + defs.C.path,
-        timeTxt: '도보 ' + fmtDur(cd / ROUTE.speed),
+        timeTxt: '도보 ' + fmtDur(cd / ROUTE.speed), walkTxt: '',
         sub: '1번 신호 실측 대기 · ' + Math.round(cd) + 'm (가장 짧음)',
         na: true, top: false
       });
@@ -1625,7 +1628,10 @@ body{
             '<span class="rtL1">' + (r.top ? '<span class="rtBadge">추천</span>' : '') + '<span class="rtName"></span></span>' +
             '<span class="rtSub"></span>' +
           '</span>' +
-          '<span class="rtTime' + (r.na ? ' na' : '') + '"></span>' +
+          '<span class="rtRight">' +
+            '<span class="rtTime' + (r.na ? ' na' : '') + '"></span>' +
+            '<span class="rtWalk"></span>' +
+          '</span>' +
         '</button></li>';
       }
       $('routeList').innerHTML = html;
@@ -1639,6 +1645,7 @@ body{
       setText(el.querySelector('.rtName'), row.name);
       setText(el.querySelector('.rtSub'), row.sub);
       setText(el.querySelector('.rtTime'), row.timeTxt);
+      setText(el.querySelector('.rtWalk'), row.walkTxt || '');
       var foc = state.routeFocus === row.id;
       if (el.classList.contains('focus') !== foc) el.classList.toggle('focus', foc);
       var ap = foc ? 'true' : 'false';
