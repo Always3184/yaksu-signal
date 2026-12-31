@@ -1593,7 +1593,7 @@ body{
   }
   /* ==== ROUTE ENGINE END ==== */
 
-  var lastRouteHtml = null;
+  var lastRouteKey = null, routeRowEls = [];
   function renderRoute() {
     if (!$('routeCard')) return;
     var v2855 = viewOf('2855');
@@ -1609,31 +1609,53 @@ body{
 
     setText($('routeLead'), res.lead);
 
-    var html = '';
+    /* 줄 구성(순위·na 여부)이 바뀔 때만 DOM을 다시 만들고, 초 단위 숫자는 글자만 갈아 끼운다
+       (매초 innerHTML을 갈면 누르는 중인 버튼이 사라질 수 있음) */
+    var key = '';
     for (var i = 0; i < res.rows.length; i++) {
-      var r = res.rows[i];
-      var cls = 'rt' + (r.top ? ' top' : '') + (r.na ? ' na' : '') + (state.routeFocus === r.id ? ' focus' : '');
-      html += '<li><button type="button" class="' + cls + '" data-route="' + r.id + '" aria-pressed="' + (state.routeFocus === r.id ? 'true' : 'false') + '">' +
-        '<span class="rtMain">' +
-          '<span class="rtL1">' + (r.top ? '<span class="rtBadge">추천</span>' : '') + '<span class="rtName">' + r.name + '</span></span>' +
-          '<span class="rtSub">' + r.sub + '</span>' +
-        '</span>' +
-        '<span class="rtTime' + (r.na ? ' na' : '') + '">' + r.timeTxt + '</span>' +
-      '</button></li>';
+      var k0 = res.rows[i];
+      key += k0.id + (k0.top ? 'T' : '') + (k0.na ? 'N' : '') + '|';
     }
-    if (html !== lastRouteHtml) { $('routeList').innerHTML = html; lastRouteHtml = html; }
+    if (key !== lastRouteKey) {
+      var html = '';
+      for (var j = 0; j < res.rows.length; j++) {
+        var r = res.rows[j];
+        html += '<li><button type="button" class="rt' + (r.top ? ' top' : '') + (r.na ? ' na' : '') + '" data-route="' + r.id + '">' +
+          '<span class="rtMain">' +
+            '<span class="rtL1">' + (r.top ? '<span class="rtBadge">추천</span>' : '') + '<span class="rtName"></span></span>' +
+            '<span class="rtSub"></span>' +
+          '</span>' +
+          '<span class="rtTime' + (r.na ? ' na' : '') + '"></span>' +
+        '</button></li>';
+      }
+      $('routeList').innerHTML = html;
+      lastRouteKey = key;
+      routeRowEls = [];
+      var btns = document.querySelectorAll('#routeList .rt');
+      for (var b = 0; b < btns.length; b++) routeRowEls.push(btns[b]);
+    }
+    for (var k = 0; k < res.rows.length && k < routeRowEls.length; k++) {
+      var el = routeRowEls[k], row = res.rows[k];
+      setText(el.querySelector('.rtName'), row.name);
+      setText(el.querySelector('.rtSub'), row.sub);
+      setText(el.querySelector('.rtTime'), row.timeTxt);
+      var foc = state.routeFocus === row.id;
+      if (el.classList.contains('focus') !== foc) el.classList.toggle('focus', foc);
+      var ap = foc ? 'true' : 'false';
+      if (el.getAttribute('aria-pressed') !== ap) el.setAttribute('aria-pressed', ap);
+    }
 
     var tip = $('routeTip');
     setText(tip, res.tip || '');
     tip.hidden = !res.tip;
 
     var allowed = {};
-    for (var j = 0; j < res.rows.length; j++) allowed[res.rows[j].id] = 1;
+    for (var m = 0; m < res.rows.length; m++) allowed[res.rows[m].id] = 1;
     var hi = (state.routeFocus && allowed[state.routeFocus]) ? state.routeFocus : (res.ok && res.rows.length ? res.rows[0].id : null);
     var paths = document.querySelectorAll('#routeHi path');
-    for (var k = 0; k < paths.length; k++) {
-      var on = paths[k].getAttribute('data-route') === hi;
-      if (paths[k].classList.contains('on') !== on) paths[k].classList.toggle('on', on);
+    for (var q = 0; q < paths.length; q++) {
+      var on = paths[q].getAttribute('data-route') === hi;
+      if (paths[q].classList.contains('on') !== on) paths[q].classList.toggle('on', on);
     }
   }
 
