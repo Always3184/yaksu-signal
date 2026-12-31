@@ -424,7 +424,7 @@ body{
 .rtL1{display:flex;align-items:center;gap:6px;min-width:0}
 .rtBadge{flex:0 0 auto;padding:1px 7px;border-radius:999px;background:var(--go-fg);color:var(--card);font-size:11px;font-weight:800;white-space:nowrap}
 .rtName{min-width:0;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rtSub{font-size:12px;color:var(--quiet);line-height:1.35}
+.rtSub{font-size:11.5px;color:var(--quiet);line-height:1.4}
 .rtRight{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .rtTime{text-align:right;font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.15}
 .rt.top .rtTime{color:var(--go-fg)}
@@ -1479,14 +1479,21 @@ body{
   }
 
   function routeSub(sim) {
-    var parts = [];
-    for (var i = 0; i < sim.marks.length; i++) {
-      var mk = sim.marks[i];
-      if (mk.pass) parts.push(mk.nm + ' 도착 시 초록');
-      else parts.push(mk.nm + ' ' + Math.max(1, Math.round(mk.wait)) + '초 대기');
+    var parts = [], anyPass = false, i, mk, secs;
+    for (i = 0; i < sim.marks.length; i++) if (sim.marks[i].pass) anyPass = true;
+    for (i = 0; i < sim.marks.length; i++) {
+      mk = sim.marks[i];
+      if (mk.pass) {
+        parts.push(mk.nm + ' 초록');
+      } else {
+        secs = Math.max(1, Math.round(mk.wait));
+        parts.push(mk.nm + ' ' + secs + '초' + (anyPass ? ' 대기' : ''));
+      }
     }
-    return parts.join(' · ');
+    /* 모두 기다릴 때는 마지막에만 '대기' (예: 남동 104초 → 남서 100초 대기) */
+    return parts.join(' → ') + (anyPass ? '' : ' 대기');
   }
+
 
   /* mode: 'home' | 'exit3'
      main: { elapsed, dirs } (2855 실시간) 또는 null
